@@ -155,8 +155,8 @@ body{
 .esc-hint.show{display:block}
 
 /* Fields */
-.fg{display:grid;grid-template-columns:1fr 1fr;gap:7px}
-.fg3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:7px}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.fg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
 .f{display:flex;flex-direction:column;gap:3px}
 .f label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--s4)}
 .fr{
@@ -216,6 +216,9 @@ body{
 }
 .calc-btn:hover{background:var(--b7);box-shadow:var(--shadow-blue-hover);transform:translateY(-1px)}
 .calc-btn:active{transform:translateY(0);box-shadow:var(--shadow-blue)}
+.priv-note{font-size:11px;color:var(--s5);line-height:1.5;margin-top:8px;text-align:center}
+.priv-note a{color:var(--s6);text-decoration:underline}
+.priv-note a:hover{color:var(--b6)}
 .calc-btn svg{width:17px;height:17px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
 
 /* ══════════════════════════════════════════════
@@ -290,6 +293,13 @@ body{
 }
 .stale-recalc:hover{background:var(--a05)}
 
+/* Avisos en resultado */
+.aviso{padding:7px 10px;margin-bottom:7px;border-radius:var(--rr);font-size:11px;line-height:1.5}
+.aviso.esc{background:var(--p05);border:1px solid var(--p2);color:var(--p8)}
+.aviso.warn{background:var(--a05);border:1px solid var(--a2);color:var(--a8)}
+.aviso.info{background:var(--s05);border:1px solid var(--s2);color:var(--s6)}
+.aviso strong{font-weight:600}
+
 /* E/A row */
 .ea-row{
   display:flex;align-items:center;gap:8px;
@@ -306,6 +316,7 @@ body{
 
 /* Parámetros */
 .plbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--s4);margin-bottom:5px}
+.pgrid .plbl,.pgrid .supl-header{grid-column:1/-1}
 .pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px;margin-bottom:10px}
 .param{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:var(--rr);font-size:12px;border-left:2px solid transparent}
 .param.abn{background:var(--r05);border-left-color:var(--r6)}
@@ -436,7 +447,7 @@ body{
 @media(max-width:500px){
   .ctx-row{grid-template-columns:1fr 1fr}
   .fg{grid-template-columns:1fr}
-  .fg3{grid-template-columns:1fr 1fr}
+  .fg3{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pgrid{grid-template-columns:1fr 1fr}
   .esc-grid{grid-template-columns:1fr 1fr}
   .ai-row{grid-template-columns:1fr}
@@ -603,12 +614,12 @@ body{
           <div class="esc-opt" onclick="setEsc(this,'mac','MAC mod/sev → E/A &lt;0.8 normal; &gt;1.8 elevada; 0.8–1.8 usar IVRT (≥80 ms normal, &lt;80 ms elevada). E/e′ no confiable.')"><span class="esc-dot"></span>MAC mod/sev</div>
           <div class="esc-opt" onclick="setEsc(this,'mr','IM significativa → E/e′ útil solo en FEVI reducida. Usar Ar-A e IVRT/TE-e′. LARS no confiable.')"><span class="esc-dot"></span>IM significativa</div>
           <div class="esc-opt" onclick="setEsc(this,'ms','EM significativa → usar IVRT, TE-e′ y velocidad A mitral. E/A se distorsiona.')"><span class="esc-dot"></span>EM significativa</div>
-          <div class="esc-opt" onclick="setEsc(this,'ph','HP no cardiaca → usar E/A lateral y LARS; E/e′ lateral &gt;13 apoya PAI elevada. TR/PSAP no valora LAP.')"><span class="esc-dot"></span>HP no cardiaca</div>
-          <div class="esc-opt" onclick="setEsc(this,'hcm','MCH → parámetros suplementarios antes de concluir elevación de PAI. E/e′ alto requiere soporte.')"><span class="esc-dot"></span>MCH</div>
-          <div class="esc-opt" onclick="setEsc(this,'bcri','BCRI / CRT → e′ lateral poco confiable. E/e′ septal y lateral menos precisos. Usar LARS y S/D.')"><span class="esc-dot"></span>BCRI / CRT</div>
-          <div class="esc-opt" onclick="setEsc(this,'constric','Constricción pericárdica → e′ septal frecuentemente normal (&gt;7 cm/s). Priorizar S/D e IVRT.')"><span class="esc-dot"></span>Constricción</div>
-          <div class="esc-opt" onclick="setEsc(this,'htx','Trasplante cardíaco → usar algoritmo simplificado: E/e′ &lt;7 normal, &gt;14 elevada; zona gris → SRIVR.')"><span class="esc-dot"></span>Trasplante</div>
-          <div class="esc-opt" onclick="setEsc(this,'lvad','LVAD → resultado orientativo. Usar S/D, LARS, posición septo interauricular y contexto clínico.')"><span class="esc-dot"></span>LVAD</div>
+          <div class="esc-opt" onclick="setEsc(this,'ph','HP no cardiaca (Fig. 6) → E/A ≤0.8 con E ≤50 cm/s: PAI normal; E/A ≥2 con e′ reducida: PAI elevada; intermedios: LARS (≤18% elevada) o E/e′ lateral (&lt;8 normal, &gt;13 elevada). IT/PSAP no valora PAI.')"><span class="esc-dot"></span>HP no cardiaca</div>
+          <div class="esc-opt" onclick="setEsc(this,'hcm','MCH → valorar en conjunto: E/e′ promedio &gt;14, Ar-A ≥30 ms, IT &gt;2.8 m/s y LAVi &gt;34 ml/m².')"><span class="esc-dot"></span>MCH</div>
+          <div class="esc-opt" onclick="setEsc(this,'bcri','BCRI / estimulación VD / CRT → e′ septal y E/e′ septal o promedio poco confiables; E/e′ lateral puede seguir siendo válido. Menor precisión global de las velocidades anulares.')"><span class="esc-dot"></span>BCRI / CRT</div>
+          <div class="esc-opt" onclick="setEsc(this,'constric','Constricción pericárdica → e′ septal normal o aumentada (&gt;7 cm/s), anillo reverso, variación respiratoria del flujo mitral y reversión espiratoria en venas hepáticas.')"><span class="esc-dot"></span>Constricción</div>
+          <div class="esc-opt" onclick="setEsc(this,'htx','Trasplante cardíaco (Fig. 5) → E/e′ promedio &lt;7 normal, &gt;14 elevada; entre 7 y 14: E/SRIVR o, si no está disponible, IT (≤2.8 m/s normal).')"><span class="esc-dot"></span>Trasplante</div>
+          <div class="esc-opt" onclick="setEsc(this,'lvad','LVAD → E/A &gt;2, PAD &gt;10 mmHg, PSAP &gt;40 mmHg, E/e′ promedio &gt;14 (o septal ≥15), LAVi &gt;33 ml/m² y posición del septum interauricular.')"><span class="esc-dot"></span>LVAD</div>
         </div>
         <div class="esc-hint" id="escHint"></div>
       </div>
@@ -704,13 +715,32 @@ body{
         <div class="f">
           <label>IVRT</label>
           <div class="fr"><input id="inp-IVRT" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">ms</span></div>
-          <span class="fh">≤70 elev · &gt;110 norm</span>
+          <span class="fh">≤70 ms → PAI elevada</span>
         </div>
       </div>
-      <div class="f" style="margin-top:7px" id="dt-field">
-        <label>DT mitral <span style="font-weight:400;opacity:.6;font-size:9px">(FA)</span></label>
-        <div class="fr"><input id="inp-DT" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">ms</span></div>
-        <span class="fh">≤160 ms → PAI elevada (FA)</span>
+      <div style="margin-top:9px" id="ms-field">
+        <div class="clbl">Métodos suplementarios</div>
+        <div class="chips">
+          <span class="chip on" data-group="metsup" data-val="ne" onclick="setChip(this)">No evaluados</span>
+          <span class="chip" data-group="metsup" data-val="neg" onclick="setChip(this)">Ninguno presente</span>
+          <span class="chip" data-group="metsup" data-val="pos" onclick="setChip(this)">≥1 presente</span>
+        </div>
+        <span class="fh" style="display:block;margin-top:3px">IP telediastólica ≥2 m/s · PAD pulmonar ≥16 mmHg · onda L ≥50 cm/s · Ar-A &gt;30 ms · caída de E/A ≥50% con Valsalva. Se usan solo si no hay S/D, LARS, LAVi ni IVRT confiables (Fig. 3).</span>
+      </div>
+      <div class="fg" style="margin-top:7px" id="fa-extra">
+        <div class="f" id="dt-field">
+          <label>DT mitral <span style="font-weight:400;opacity:.6;font-size:9px">(FA)</span></label>
+          <div class="fr"><input id="inp-DT" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">ms</span></div>
+          <span class="fh">≤160 ms → PAI elevada (FA)</span>
+        </div>
+        <div>
+          <div class="clbl">IMC &gt;30 kg/m² <span style="font-weight:400;opacity:.6;font-size:9px">(FA)</span></div>
+          <div class="chips">
+            <span class="chip" data-group="imc" data-val="no" onclick="setChip(this)">No</span>
+            <span class="chip" data-group="imc" data-val="si" onclick="setChip(this)">Sí</span>
+          </div>
+          <span class="fh">Suplementario si hay 2 de 4 criterios</span>
+        </div>
       </div>
     </div>
   </div>
@@ -720,6 +750,7 @@ body{
     <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
     Calcular función diastólica
   </button>
+  <p class="priv-note">Al calcular, los valores ingresados y el resultado se registran de forma anónima, sin datos del paciente, para estadísticas y mejora de la herramienta. <a href="#" onclick="verPrivacidad(event)">Más información</a></p>
 
 </div>
 
@@ -743,6 +774,7 @@ body{
         Valores modificados — recalcule para actualizar
         <button class="stale-recalc" onclick="calcular()">Recalcular</button>
       </div>
+      <div id="avisos"></div>
       <div class="ea-row" id="eaRow" style="display:none">
         <span class="lbl">E/A</span>
         <span class="val" id="eaVal">—</span>
@@ -911,10 +943,11 @@ body{
   </div>
   <div class="footer-legal">
     © 2025 A. Tomás Young. Todos los derechos reservados ·
-    Herramienta de apoyo clínico. <a href="#" onclick="toggleDisclaimer(event)">Ver aviso legal</a>
+    Herramienta de apoyo clínico. <a href="#" onclick="toggleDisclaimer(event)">Ver aviso legal y privacidad</a>
   </div>
   <div class="footer-disclaimer" id="disclaimer">
     Esta herramienta es de apoyo educativo y clínico. No reemplaza el juicio clínico del médico ni constituye asesoramiento médico individualizado. Los resultados deben interpretarse en el contexto clínico completo de cada paciente. El autor no asume responsabilidad por decisiones clínicas basadas exclusivamente en este recurso. Aplicación de uso libre sin fines comerciales.
+    <br><br><strong>Privacidad.</strong> Cada cálculo envía a una planilla privada del autor (Google Sheets) los valores ingresados, el contexto seleccionado (ritmo, FEVI, grupo de edad, escenario), el resultado, la versión de la aplicación y la fecha y hora; si se usa el score H₂FPEF, también sus variables y el puntaje. No se solicita ni se guarda nombre, documento ni ningún otro dato que identifique al paciente o al usuario. El sitio utiliza además Google Analytics para medir el uso (visitas y eventos de cálculo), lo que implica cookies y el tratamiento técnico de la dirección IP por parte de Google. Estos datos se emplean únicamente con fines estadísticos y de mejora de la herramienta.
   </div>
 </div>
 
@@ -928,32 +961,37 @@ body{
     <div class="modal-body">
 
       <div class="modal-section">
-        <h3>Figura 2 — Diagnóstico de DD (FEVI ≥50%)</h3>
+        <h3>Figura 2 — Diagnóstico de DD</h3>
         <div class="step">
           <span class="step-n">1</span>
-          <div>Evaluar e′: reducida si <span class="tag blue">sep &lt;7/&lt;6/&lt;6</span> <span class="tag blue">lat &lt;10/&lt;8/&lt;7</span> cm/s (20–39 / 40–65 / &gt;65 años)</div>
+          <div>Evaluar e′: reducida si <span class="tag blue">sep &lt;7/&lt;6/&lt;6</span> <span class="tag blue">lat &lt;10/&lt;8/&lt;7</span> <span class="tag blue">prom &lt;9/&lt;7/&lt;6.5</span> cm/s (20–39 / 40–65 / &gt;65 años, Tabla 6)</div>
         </div>
         <div class="step">
           <span class="step-n">2</span>
-          <div>Marcadores de LAP/remodelado: <span class="tag red">E/e′ ≥14</span> <span class="tag red">LARS ≤18%</span> <span class="tag red">E/A ≤0.8 o ≥2</span> <span class="tag red">LAVi &gt;34</span></div>
+          <div>Marcadores de PAI/remodelado: <span class="tag red">E/e′ prom &gt;14</span> <span class="tag red">LARS ≤18%</span> <span class="tag red">E/A ≤0.8 o ≥2</span> <span class="tag red">LAVi &gt;34</span></div>
         </div>
-        <p style="margin-top:6px">DD presente: e′ reducida + ≥1 marcador; o e′ normal + ≥2 marcadores</p>
+        <p style="margin-top:6px">DD presente: e′ reducida + ≥1 marcador; o e′ normal + ≥2 marcadores. Con FEVI &lt;50% se asume DD.</p>
       </div>
 
       <div class="modal-section">
-        <h3>Figura 3 — Estimación LAP (todos los ritmos)</h3>
-        <div class="step"><span class="step-n">P1</span><div>e′ reducida (mismos cortes Tabla 6)</div></div>
-        <div class="step"><span class="step-n">P2</span><div>E/e′: <span class="tag blue">prom ≥14</span> o <span class="tag blue">sep ≥15</span> o <span class="tag blue">lat ≥13</span></div></div>
-        <div class="step"><span class="step-n">P3</span><div>TR <span class="tag blue">≥2.8 m/s</span> o PSAP <span class="tag blue">≥35 mmHg</span></div></div>
-        <p>3/3 → <span class="tag red">LAP elevada</span> · 0/3 → <span class="tag green">normal</span> · 1–2/3 → suplementarios</p>
-        <p style="margin-top:5px">Suplementarios: LARS ≤18% · S/D ≤0.67 · LAVi &gt;34 · IVRT ≤70 ms (≥1 positivo → elevada)</p>
-        <p style="margin-top:5px">Gradación: <span class="tag gray">Grado I</span> LAP normal + e′↓ + E/A ≤0.8 · <span class="tag red">Grado II</span> LAP↑ + E/A &lt;2 · <span class="tag red">Grado III</span> LAP↑ + E/A ≥2</p>
+        <h3>Figura 3 — Estimación de PAI (ritmo sinusal, cualquier FEVI)</h3>
+        <div class="step"><span class="step-n">P1</span><div>e′ reducida (cortes de Tabla 6)</div></div>
+        <div class="step"><span class="step-n">P2</span><div>E/e′: <span class="tag blue">prom ≥14</span> o, con un solo sitio, <span class="tag blue">sep ≥15</span> / <span class="tag blue">lat ≥13</span></div></div>
+        <div class="step"><span class="step-n">P3</span><div>PSAP <span class="tag blue">≥35 mmHg</span> si se estimó la PAD; si no, IT <span class="tag blue">≥2.8 m/s</span></div></div>
+        <p>3/3 → <span class="tag red">PAI elevada</span> · 0/3 → <span class="tag green">PAI normal</span></p>
+        <p style="margin-top:5px">Solo e′ reducida: E/A ≤0.8 → <span class="tag green">PAI normal</span> (Grado I) · E/A &gt;0.8 → suplementarios</p>
+        <p style="margin-top:5px">Solo IT/PSAP, solo E/e′, o 2 de 3 → suplementarios</p>
+        <p style="margin-top:5px">Suplementarios: S/D ≤0.67 · LARS ≤18% · LAVi &gt;34 · o IVRT ≤70 ms. ≥1 positivo → <span class="tag red">elevada</span> · ninguno → <span class="tag green">normal</span> · sin datos → indeterminada</p>
+        <p style="margin-top:5px">Gradación: <span class="tag gray">Grado I</span> PAI normal + e′↓ + E/A ≤0.8 · <span class="tag red">Grado II</span> PAI↑ + E/A &lt;2 · <span class="tag red">Grado III</span> PAI↑ + E/A ≥2</p>
+        <p style="margin-top:5px"><strong>Datos faltantes</strong> (según la guía): si falta un pilar y hay LARS, LARS lo sustituye (Tabla 4) · si no hay S/D, LARS, LAVi ni IVRT, se usan los métodos suplementarios (IP telediastólica ≥2 m/s, PAD pulmonar ≥16 mmHg, onda L ≥50 cm/s, Ar-A &gt;30 ms, caída de E/A ≥50% con Valsalva) · con FEVI ≥50%, S/D &gt;0.67 no descarta PAI elevada. Lo que la guía no resuelve no se asume: si el resultado depende del dato, se informa indeterminado (eco de esfuerzo si hay síntomas).</p>
+        <p style="margin-top:5px">No aplica a: MAC mod/sev, IM primaria severa, EM, FA, LVAD, HP no cardíaca, trasplante, constricción.</p>
       </div>
 
       <div class="modal-section">
         <h3>Figura 8 — FA</h3>
-        <p>Criterios: <span class="tag blue">E ≥100</span> <span class="tag blue">E/e′ sep &gt;11</span> <span class="tag blue">TR &gt;2.8</span> <span class="tag blue">DT ≤160</span></p>
-        <p style="margin-top:4px">≥3 → elevada · 0–1 → normal · 2 → suplementarios (LARS &lt;18% o S/D &lt;1)</p>
+        <p>Criterios: <span class="tag blue">E ≥100 cm/s</span> <span class="tag blue">E/e′ sep &gt;11</span> <span class="tag blue">IT &gt;2.8 o PSAP &gt;35</span> <span class="tag blue">DT ≤160 ms</span></p>
+        <p style="margin-top:4px">≥3 → <span class="tag red">elevada</span> · 0–1 → <span class="tag green">normal</span> · 2 → suplementarios: <span class="tag blue">LARS &lt;18%</span> <span class="tag blue">S/D &lt;1</span> <span class="tag blue">IMC &gt;30</span></p>
+        <p style="margin-top:4px">Suplementarios: 2 o 3 de 3 → <span class="tag red">elevada</span> · ninguno → <span class="tag green">normal</span> · 1 solo o no disponibles → indeterminada</p>
       </div>
 
       <div class="modal-section">
@@ -972,7 +1010,7 @@ body{
 // ══════════════════════════════════════════════
 // VERSIÓN — fuente única de verdad
 // ══════════════════════════════════════════════
-const APP_VERSION = '2.1.3';
+const APP_VERSION = '2.2.0';
 
 // ══════════════════════════════════════════════
 // ANALYTICS — GA4 eventos custom
@@ -988,185 +1026,251 @@ window.addEventListener('load', function(){
 });
 
 // ══════════════════════════════════════════════
-// MOTOR CANÓNICO ASE 2025
-// Nagueh et al. JASE 2025;38:537-69
-// Verificado contra PDF primario — v2.0.1
-// Correcciones aplicadas:
-//   · Fig.2: e' normal + <2 marcadores → sin DD (era null en rama else)
-//   · Fig.3: 0/3 + sin supl → normal (era sin_datos→indeterminado)
-//   · Fig.3: 1/3 + sin supl → indeterminado (correcto, sin cambio)
-//   · Conversión área AI eliminada de la lógica (solo UI)
+// MOTOR ASE 2025 — lógica pura (sin DOM)
+// Nagueh et al. JASE 2025;38:537-69 · Figuras 2, 3 y 8 · Tabla 6
+// v2.2.0 — revisado contra el PDF primario:
+//   · Fig.3 no depende de Fig.2: la PAI se estima siempre
+//   · Fig.3: 0/3 → normal · 3/3 → elevada · e′ sola + E/A ≤0.8 → normal (Grado I)
+//     · resto (e′ sola con E/A >0.8, IT sola, E/e′ sola, 2/3) → suplementarios
+//   · Dato faltante (lo que indica la guía):
+//       – pilar ausente → LARS lo sustituye si está disponible (Tabla 4)
+//       – sin S/D, LARS, LAVi ni IVRT → métodos suplementarios (Fig.3, nota Ț)
+//       – con FEVI ≥50%, S/D >0.67 no descarta PAI elevada: requiere IVRT o métodos suplementarios
+//       – lo que la guía no resuelve no se asume: si el resultado depende del dato → indeterminado
+//   · E/e′ con un solo sitio usa su propio corte (septal ≥15, lateral ≥13)
+//   · e′ promedio (Tabla 6) agregado · PSAP medida tiene prioridad sobre IT
+//   · Fig.8 (FA): 2/4 → suplementarios LARS <18%, S/D <1, IMC >30
+//     (≥2 de 3 → elevada · ninguno → normal · 1 solo o no disponibles → indeterminado)
 // ══════════════════════════════════════════════
+function _num(x){ return x != null && !isNaN(x); }
+function _opc(x){ return x === null ? [true,false] : [x]; }
+function _unico(set){ return set.size === 1 ? [...set][0] : 'indeterminado'; }
+
 function ase2025_motor(p) {
   const cr = [];
-  let cSep, cLat;
-  if (!p.grupoEdad || p.grupoEdad === 1) { cSep=7; cLat=10; }
-  else if (p.grupoEdad === 2)             { cSep=6; cLat=8;  }
-  else                                    { cSep=6; cLat=7;  }
+  let cSep, cLat, cProm;
+  if (!p.grupoEdad || p.grupoEdad === 1) { cSep=7; cLat=10; cProm=9;   }
+  else if (p.grupoEdad === 2)             { cSep=6; cLat=8;  cProm=7;   }
+  else                                    { cSep=6; cLat=7;  cProm=6.5; }
 
-  const hasSep = p.eSep != null && !isNaN(p.eSep);
-  const hasLat = p.eLat != null && !isNaN(p.eLat);
-  const eProm  = (hasSep && hasLat) ? (p.eSep+p.eLat)/2 : hasSep ? p.eSep : hasLat ? p.eLat : null;
-  const sepRed = hasSep ? p.eSep < cSep : null;
-  const latRed = hasLat ? p.eLat < cLat : null;
-  const eReduced = (sepRed === true || latRed === true);
+  const hasSep = _num(p.eSep), hasLat = _num(p.eLat);
+  const eProm  = (hasSep && hasLat) ? (p.eSep+p.eLat)/2 : null;
+  const sepRed  = hasSep ? p.eSep < cSep : null;
+  const latRed  = hasLat ? p.eLat < cLat : null;
+  const promRed = eProm != null ? eProm < cProm : null;
   const eDisp = hasSep || hasLat;
+  const eReduced = eDisp ? (sepRed === true || latRed === true || promRed === true) : null;
 
-  const hasE = p.E != null && !isNaN(p.E);
-  const hasA = p.A != null && !isNaN(p.A);
+  const hasE = _num(p.E), hasA = _num(p.A);
   const ea = (hasE && hasA && p.A > 0) ? p.E/p.A : null;
   const eeSep  = (hasE && hasSep && p.eSep>0) ? p.E/p.eSep : null;
   const eeLat  = (hasE && hasLat && p.eLat>0) ? p.E/p.eLat : null;
-  const eeProm = (hasE && eProm && eProm>0)    ? p.E/eProm  : null;
-  let eePos = null;
-  if (eeProm!=null) eePos=eeProm>=14; else if (eeSep!=null) eePos=eeSep>=15; else if (eeLat!=null) eePos=eeLat>=13;
+  const eeProm = (hasE && eProm != null && eProm>0) ? p.E/eProm : null;
+  // Fig.3: promedio ≥14 (septal ≥15 o lateral ≥13 si hay un solo sitio) · Fig.2: promedio >14
+  let eePos = null, eePosF2 = null;
+  if (eeProm != null)     { eePos = eeProm >= 14; eePosF2 = eeProm > 14; }
+  else if (eeSep != null) { eePos = eePosF2 = eeSep >= 15; }
+  else if (eeLat != null) { eePos = eePosF2 = eeLat >= 13; }
 
-  const hasTR=p.TR!=null&&!isNaN(p.TR), hasPSAP=p.PSAP!=null&&!isNaN(p.PSAP);
-  let trPos=null;
-  if (hasTR) trPos=p.TR>=2.8; else if (hasPSAP) trPos=p.PSAP>=35;
+  // PSAP medida (PAD estimada) tiene prioridad; si no, velocidad pico de IT
+  const hasTR = _num(p.TR), hasPSAP = _num(p.PSAP);
+  const usaPSAP = hasPSAP && (p.psapManual === true || !hasTR);
+  const itPos = usaPSAP ? p.PSAP >= 35 : hasTR ? p.TR >= 2.8 : null;
 
-  const hasLAVi=p.LAVi!=null&&!isNaN(p.LAVi); const laviPos=hasLAVi?p.LAVi>34:null;
-  const hasLARS=p.LARS!=null&&!isNaN(p.LARS); const larsPos=hasLARS?p.LARS<=18:null;
-  const hasSD=p.SD!=null&&!isNaN(p.SD);
-  const sdPos_RS=hasSD?p.SD<=0.67:null; const sdPos_FA=hasSD?p.SD<1.0:null;
-  const hasIVRT=p.IVRT!=null&&!isNaN(p.IVRT);
-  let ivrtPos=null;
-  if (hasIVRT){ if(p.IVRT<=70) ivrtPos=true; else if(p.IVRT>110) ivrtPos=false; }
-  const hasDT=p.DT!=null&&!isNaN(p.DT); const dtPos=hasDT?p.DT<=160:null;
+  const hasLAVi = _num(p.LAVi); const laviPos = hasLAVi ? p.LAVi > 34 : null;
+  const hasLARS = _num(p.LARS); const larsPos = hasLARS ? p.LARS <= 18 : null;
+  const hasSD   = _num(p.SD);   const sdPos   = hasSD ? p.SD <= 0.67 : null;
+  const hasIVRT = _num(p.IVRT); const ivrtPos = hasIVRT ? p.IVRT <= 70 : null;
 
-  if (p.ritmoFA) return _algo_FA({hasE,E:p.E,eeSep,hasTR,TR:p.TR,hasPSAP,PSAP:p.PSAP,
-    dtPos,hasDT,DT:p.DT,larsPos,hasLARS,LARS:p.LARS,sdPos_FA,hasSD,SD:p.SD,cr});
+  if (p.ritmoFA) return _algo_FA({cr, hasE, E:p.E, eeSep, hasTR, TR:p.TR, hasPSAP, PSAP:p.PSAP, usaPSAP,
+    hasDT:_num(p.DT), DT:p.DT, hasLARS, LARS:p.LARS, hasSD, SD:p.SD, imc30:p.imc30});
 
-  // ── Figura 2: Diagnóstico DD ──
-  let ddPresente=null;
-  if (!p.feviReducida) {
-    const f2_ee=eePos, f2_lars=larsPos;
-    const f2_ea=(ea!=null)?(ea<=0.8||ea>=2):null;
-    const f2_lavi=laviPos;
-    const f2_vals=[f2_ee,f2_lars,f2_ea,f2_lavi];
-    const f2_pos=f2_vals.filter(v=>v===true).length;
-    const f2_disp=f2_vals.filter(v=>v!==null).length;
+  // ── Figura 2: presencia de DD ──
+  const f2_vals = [eePosF2, larsPos, ea != null ? (ea <= 0.8 || ea >= 2) : null, laviPos];
+  const f2_pos  = f2_vals.filter(v=>v===true).length;
+  const f2_disp = f2_vals.filter(v=>v!==null).length;
+  let ddPresente = null;
+  if (eDisp && f2_disp > 0)             ddPresente = eReduced ? f2_pos >= 1 : f2_pos >= 2;
+  else if (f2_pos >= 2)                 ddPresente = true;
+  else if (!eDisp && f2_disp >= 2 && f2_pos === 0) ddPresente = false;
+  if (p.feviReducida) ddPresente = true;
 
-    if      (eReduced && f2_pos>=1)              ddPresente=true;
-    else if (eReduced && eDisp)                  ddPresente=true;  // e'↓ sola → Grado I potencial
-    else if (!eReduced && eDisp && f2_pos>=2)    ddPresente=true;
-    else if (!eReduced && eDisp && f2_pos<2)     ddPresente=false; // e' normal + <2 marcadores → sin DD
-    else if (!eDisp && f2_pos>=2)                ddPresente=true;
-    else if (!eDisp && f2_disp>=2 && f2_pos<2)  ddPresente=false;
-    else                                          ddPresente=null;
-
-    if (ddPresente===false) return _resultado({lapStatus:'normal',grado:null,ddPresente:false,cr,
-      hl:'Funcion diastolica normal',
-      sl:'Patron de flujo diastolico de llenado mitral normal. Presiones de llenado del VI conservadas.',
-      ll:'Presiones de llenado (PAI): normales'});
-    if (ddPresente===null) return _resultado({lapStatus:'indeterminado',grado:null,ddPresente:null,cr,
-      hl:'Funcion diastolica indeterminada',
-      sl:'Los parametros disponibles no permiten determinar la presencia o ausencia de disfuncion diastolica (ASE 2025).',
-      ll:'Presiones de llenado (PAI): indeterminado'});
+  // ── Figura 3: estimación de PAI ──
+  let p1 = eReduced, p2 = eePos, p3 = itPos;
+  // Tabla 4: LARS puede sustituir a una variable estándar faltante (una sola)
+  let larsSust = null;
+  if (larsPos !== null && (p1 !== null || p2 !== null || p3 !== null)) {
+    if (p3 === null)      { p3 = larsPos; larsSust = 'it'; }
+    else if (p2 === null) { p2 = larsPos; larsSust = 'ee'; }
   }
-  if (p.feviReducida) ddPresente=true;
-
-  // ── Figura 3: Estimación LAP ──
-  const p1=eReduced===true?true:eDisp?false:null;
-  const p2=eePos, p3=trPos;
-  const f3_vals=[p1,p2,p3];
-  const f3_pos=f3_vals.filter(v=>v===true).length;
-  const f3_neg=f3_vals.filter(v=>v===false).length;
-  const f3_disp=f3_vals.filter(v=>v!==null).length;
-
-  // Criterios display
-  if (hasSep) cr.push({grupo:'f3',lbl:`e\u2019 septal ${p.eSep.toFixed(1)} cm/s (cut <${cSep})`,pos:sepRed,nd:false});
-  else        cr.push({grupo:'f3',lbl:`e\u2019 septal (cut <${cSep} cm/s)`,pos:false,nd:true});
-  if (hasLat) cr.push({grupo:'f3',lbl:`e\u2019 lateral ${p.eLat.toFixed(1)} cm/s (cut <${cLat})`,pos:latRed,nd:false});
-  else        cr.push({grupo:'f3',lbl:`e\u2019 lateral (cut <${cLat} cm/s)`,pos:false,nd:true});
-  if (eeProm!=null)     cr.push({grupo:'f3',lbl:`E/e\u2019 promedio ${eeProm.toFixed(1)} (\u226514)`,pos:eeProm>=14,nd:false});
-  else if (eeSep!=null) cr.push({grupo:'f3',lbl:`E/e\u2019 septal ${eeSep.toFixed(1)} (\u226515)`,pos:eeSep>=15,nd:false});
-  else if (eeLat!=null) cr.push({grupo:'f3',lbl:`E/e\u2019 lateral ${eeLat.toFixed(1)} (\u226513)`,pos:eeLat>=13,nd:false});
-  else                  cr.push({grupo:'f3',lbl:"E/e\u2019 no disponible",pos:false,nd:true});
-  if (hasTR)        cr.push({grupo:'f3',lbl:`TR ${p.TR.toFixed(2)} m/s (\u22652.8)`,pos:p.TR>=2.8,nd:false});
-  else if (hasPSAP) cr.push({grupo:'f3',lbl:`PSAP ${Math.round(p.PSAP)} mmHg (\u226535)`,pos:p.PSAP>=35,nd:false});
-  else              cr.push({grupo:'f3',lbl:"TR/PSAP no disponible",pos:false,nd:true});
-  if (ea!=null) cr.push({grupo:'f3',lbl:`E/A ${ea.toFixed(2)}`,pos:null,nd:false});
-  if (hasLARS)  cr.push({grupo:'supl',lbl:`LARS ${p.LARS.toFixed(1)}% (\u226418% \u2192 PAI\u2191)`,pos:larsPos,nd:false});
-  else          cr.push({grupo:'supl',lbl:"LARS no disponible",pos:false,nd:true});
-  if (hasSD)    cr.push({grupo:'supl',lbl:`S/D ${p.SD.toFixed(2)} (\u22640.67 \u2192 PAI\u2191)`,pos:sdPos_RS,nd:false});
-  else          cr.push({grupo:'supl',lbl:"S/D pulmonar no disponible",pos:false,nd:true});
-  if (hasLAVi)  cr.push({grupo:'supl',lbl:`LAVi ${p.LAVi.toFixed(1)} ml/m\u00b2 (>34 \u2192 PAI\u2191)`,pos:laviPos,nd:false});
-  else          cr.push({grupo:'supl',lbl:"LAVi no disponible",pos:false,nd:true});
-  if (hasIVRT)  cr.push({grupo:'supl',lbl:`IVRT ${p.IVRT} ms (\u226470\u2192PAI\u2191 / >110\u2192norm)`,pos:ivrtPos,nd:false});
-  else          cr.push({grupo:'supl',lbl:"IVRT no disponible",pos:false,nd:true});
-
-  // Decisión LAP
+  // Con FEVI ≥50% un S/D >0.67 no descarta PAI elevada (pág. 554): no cuenta como negativo
+  const sdNoDescarta = sdPos === false && !p.feviReducida;
+  let supl = [larsPos, sdPos, laviPos, ivrtPos].some(v=>v===true) ? 'pos'
+           : (larsPos === false || laviPos === false || ivrtPos === false || (sdPos === false && !sdNoDescarta)) ? 'neg' : 'nd';
+  // Fig.3: si ninguno está disponible o es confiable → métodos suplementarios
+  let usaMetSupl = false;
+  if (supl === 'nd' && (p.metSupl === true || p.metSupl === false)) { supl = p.metSupl ? 'pos' : 'neg'; usaMetSupl = true; }
+  const eaBaja = ea != null ? ea <= 0.8 : null;
+  const f3 = (a,b,c,eaLow) => {
+    const n = (a?1:0)+(b?1:0)+(c?1:0);
+    if (n === 3) return 'elevada';
+    if (n === 0) return 'normal';
+    if (n === 1 && a && eaLow) return 'normal';
+    return supl === 'pos' ? 'elevada' : supl === 'neg' ? 'normal' : 'indeterminado';
+  };
   let lapStatus;
-  if (f3_disp===0) {
-    lapStatus='sin_datos';
-  } else if (f3_pos===3 || (f3_disp>=2 && f3_pos>=2 && f3_pos>f3_neg)) {
-    lapStatus='elevada';
-  } else if (f3_disp>=2 && f3_pos===0) {
-    lapStatus=_evalSupl(sdPos_RS,larsPos,laviPos,ivrtPos,hasSD,hasLARS,hasLAVi,hasIVRT);
-    if (lapStatus==='sin_datos') lapStatus='normal';
-  } else {
-    lapStatus=_evalSupl(sdPos_RS,larsPos,laviPos,ivrtPos,hasSD,hasLARS,hasLAVi,hasIVRT);
-    if (lapStatus==='sin_datos') lapStatus='indeterminado';
+  if (p1 === null && p2 === null && p3 === null) lapStatus = 'sin_datos';
+  else {
+    const out = new Set();
+    for (const a of _opc(p1)) for (const b of _opc(p2)) for (const c of _opc(p3)) for (const e of _opc(eaBaja)) out.add(f3(a,b,c,e));
+    lapStatus = _unico(out);
   }
 
-  let grado=null;
-  if (lapStatus==='elevada') grado=(ea!=null&&ea>=2)?'III':'II';
-  else if (lapStatus==='normal'&&eReduced&&ea!=null&&ea<=0.8) grado='I';
+  // Criterios para mostrar
+  if (hasSep) cr.push({grupo:'f3',lbl:`e′ septal ${p.eSep.toFixed(1)} cm/s (corte <${cSep})`,pos:sepRed,nd:false});
+  else        cr.push({grupo:'f3',lbl:`e′ septal (corte <${cSep} cm/s)`,pos:false,nd:true});
+  if (hasLat) cr.push({grupo:'f3',lbl:`e′ lateral ${p.eLat.toFixed(1)} cm/s (corte <${cLat})`,pos:latRed,nd:false});
+  else        cr.push({grupo:'f3',lbl:`e′ lateral (corte <${cLat} cm/s)`,pos:false,nd:true});
+  if (eProm != null) cr.push({grupo:'f3',lbl:`e′ promedio ${eProm.toFixed(1)} cm/s (corte <${cProm})`,pos:promRed,nd:false});
+  if (eeProm != null)     cr.push({grupo:'f3',lbl:`E/e′ promedio ${eeProm.toFixed(1)} (≥14)`,pos:eePos,nd:false});
+  else if (eeSep != null) cr.push({grupo:'f3',lbl:`E/e′ septal ${eeSep.toFixed(1)} (≥15)`,pos:eePos,nd:false});
+  else if (eeLat != null) cr.push({grupo:'f3',lbl:`E/e′ lateral ${eeLat.toFixed(1)} (≥13)`,pos:eePos,nd:false});
+  else if (larsSust === 'ee') cr.push({grupo:'f3',lbl:'E/e′ no disponible · lo sustituye LARS (Tabla 4)',pos:larsPos,nd:false});
+  else                    cr.push({grupo:'f3',lbl:'E/e′ no disponible',pos:false,nd:true});
+  if (usaPSAP)    cr.push({grupo:'f3',lbl:`PSAP ${Math.round(p.PSAP)} mmHg (≥35)`,pos:itPos,nd:false});
+  else if (hasTR) cr.push({grupo:'f3',lbl:`IT ${p.TR.toFixed(2)} m/s (≥2.8)`,pos:itPos,nd:false});
+  else if (larsSust === 'it') cr.push({grupo:'f3',lbl:'IT/PSAP no disponible · lo sustituye LARS (Tabla 4)',pos:larsPos,nd:false});
+  else            cr.push({grupo:'f3',lbl:'IT/PSAP no disponible',pos:false,nd:true});
+  if (ea != null) cr.push({grupo:'f3',lbl:`E/A ${ea.toFixed(2)}`,pos:null,nd:false});
+  if (hasLARS)  cr.push({grupo:'supl',lbl:`LARS ${p.LARS.toFixed(1)}% (≤18% → PAI↑)`,pos:larsPos,nd:false});
+  else          cr.push({grupo:'supl',lbl:'LARS no disponible',pos:false,nd:true});
+  if (hasSD)    cr.push(sdNoDescarta
+                  ? {grupo:'supl',lbl:`S/D ${p.SD.toFixed(2)} (>0.67 no descarta PAI↑ con FEVI ≥50%)`,pos:null,nd:false}
+                  : {grupo:'supl',lbl:`S/D ${p.SD.toFixed(2)} (≤0.67 → PAI↑)`,pos:sdPos,nd:false});
+  else          cr.push({grupo:'supl',lbl:'S/D pulmonar no disponible',pos:false,nd:true});
+  if (hasLAVi)  cr.push({grupo:'supl',lbl:`LAVi ${p.LAVi.toFixed(1)} ml/m² (>34 → PAI↑)`,pos:laviPos,nd:false});
+  else          cr.push({grupo:'supl',lbl:'LAVi no disponible',pos:false,nd:true});
+  if (hasIVRT)  cr.push({grupo:'supl',lbl:`IVRT ${p.IVRT} ms (≤70 → PAI↑)`,pos:ivrtPos,nd:false});
+  else          cr.push({grupo:'supl',lbl:'IVRT no disponible',pos:false,nd:true});
+  if (p.metSupl === true || p.metSupl === false)
+    cr.push({grupo:'supl',lbl:`Métodos suplementarios: ${p.metSupl?'≥1 presente':'ninguno'}`+(usaMetSupl?'':' (no usados)'),pos:usaMetSupl?p.metSupl:null,nd:false});
 
-  const hl=lapStatus==='normal'
-    ?(grado==='I'?'Disfuncion diastolica — Grado I':'Funcion diastolica normal')
-    :lapStatus==='elevada'
-      ?(grado==='III'?'Disfuncion diastolica — Grado III':grado==='II'?'Disfuncion diastolica — Grado II':'Disfuncion diastolica')
-      :'Resultado indeterminado';
-  const sl=lapStatus==='normal'&&grado==='I'
-    ?'Patron de flujo diastolico mitral y DTI del anillo mitral compatibles con alteracion de la relajacion del VI. Presiones de llenado del VI normales.'
-    :lapStatus==='normal'?'Patron de flujo diastolico de llenado mitral normal. Presiones de llenado del VI conservadas.'
-    :lapStatus==='elevada'&&grado==='III'?'Patron de flujo diastolico mitral restrictivo. Presiones de llenado del VI marcadamente elevadas.'
-    :lapStatus==='elevada'?'Patron de flujo diastolico mitral pseudonormal. Presiones de llenado del VI elevadas.'
-    :'Resultado indeterminado. Considere parametros suplementarios o ecocardiograma de esfuerzo si hay sintomas.';
-  const ll=lapStatus==='elevada'?'Presiones de llenado (PAI): elevadas'
-    :lapStatus==='normal'?'Presiones de llenado (PAI): normales':'Presiones de llenado (PAI): indeterminado';
+  // Gradación
+  let grado = null;
+  if (lapStatus === 'elevada') grado = ea == null ? null : ea >= 2 ? 'III' : 'II';
+  else if (lapStatus === 'normal' && eReduced === true && ea != null && ea <= 0.8) grado = 'I';
+  if (lapStatus === 'elevada') ddPresente = true;  // PAI elevada implica disfunción diastólica (Fig. 3)
 
-  return _resultado({lapStatus,grado,ddPresente,cr,hl,sl,ll});
+  const ESF = ' Si hay síntomas, considere eco de esfuerzo diastólico.';
+  let cat, hl, sl, ll;
+  if (lapStatus === 'elevada') {
+    cat = 'Disfunción diastólica'; ll = 'Presiones de llenado (PAI): elevadas';
+    if (grado === 'III')     { hl = 'Disfunción diastólica — Grado III'; sl = 'Patrón de llenado mitral restrictivo (E/A ≥2). Presiones de llenado del VI marcadamente elevadas.'; }
+    else if (grado === 'II') { hl = 'Disfunción diastólica — Grado II';  sl = (ea > 0.8 ? 'Patrón de llenado mitral pseudonormal. ' : '') + 'Presiones de llenado del VI elevadas (E/A <2).'; }
+    else                     { hl = 'Disfunción diastólica — PAI elevada'; sl = 'Presiones de llenado del VI elevadas. Sin E/A no es posible distinguir Grado II de Grado III.'; }
+  } else if (lapStatus === 'normal') {
+    ll = 'Presiones de llenado (PAI): normales';
+    if (grado === 'I') {
+      cat = 'Disfunción diastólica'; hl = 'Disfunción diastólica — Grado I';
+      sl = 'Alteración de la relajación del VI (e′ reducida, E/A ≤0.8) con presiones de llenado normales.' + ESF;
+    } else if (p.feviReducida) {
+      cat = 'Función diastólica'; hl = 'Presiones de llenado normales';
+      sl = 'FEVI reducida con presiones de llenado del VI normales en reposo.';
+    } else if (ddPresente === true) {
+      cat = 'Disfunción diastólica'; hl = 'Disfunción diastólica — PAI normal';
+      const marc = [];
+      if (eePosF2) marc.push('E/e′ elevada');
+      if (larsPos) marc.push('LARS ≤18%');
+      if (ea != null && ea <= 0.8) marc.push('E/A ≤0.8'); else if (ea != null && ea >= 2) marc.push('E/A ≥2');
+      if (laviPos) marc.push('LAVi >34');
+      sl = `Fig. 2: disfunción diastólica presente (e′ ${eReduced?'reducida':'conservada'} + ${marc.join(', ')}). Fig. 3: PAI normal en reposo. ` +
+           'La guía no asigna grado a esta combinación: se informa el estado de la PAI.' + ESF;
+    } else if (ddPresente === false) {
+      cat = 'Función diastólica';
+      if (eReduced === true) { hl = 'Sin criterios de disfunción diastólica'; sl = 'e′ reducida aislada, sin marcadores de remodelado ni de PAI elevada (Fig. 2). Presiones de llenado del VI normales.'; }
+      else                   { hl = 'Función diastólica normal'; sl = 'Relajación y presiones de llenado del VI normales.'; }
+    } else {
+      cat = 'Función diastólica'; hl = 'Presiones de llenado normales';
+      sl = 'Presiones de llenado del VI normales. Datos insuficientes para definir la presencia de disfunción diastólica (Fig. 2).';
+    }
+  } else if (lapStatus === 'indeterminado') {
+    const falta = [];
+    if (p1 === null) falta.push('e′');
+    if (p2 === null) falta.push('E/e′');
+    if (p3 === null) falta.push('IT o PSAP');
+    if (eaBaja === null && p1 !== false) falta.push('E/A');
+    if (supl === 'nd') falta.push(sdNoDescarta ? 'IVRT o métodos suplementarios (S/D >0.67 no descarta con FEVI ≥50%)' : 'LARS, S/D, LAVi, IVRT o métodos suplementarios');
+    cat = 'Resultado'; ll = 'Presiones de llenado (PAI): indeterminadas';
+    hl = (ddPresente === true && !p.feviReducida) ? 'Disfunción diastólica — PAI indeterminada' : 'PAI indeterminada';
+    sl = 'Los datos cargados no alcanzan para definir la PAI' + (falta.length ? ` (falta: ${falta.join(' · ')})` : '') +
+         '. En pacientes sintomáticos con PAI indeterminada en reposo, la guía sugiere eco de esfuerzo diastólico.';
+  } else {
+    cat = 'Resultado'; ll = 'Presiones de llenado (PAI): datos insuficientes';
+    hl = 'Datos insuficientes'; sl = 'Ingrese e′, E/e′ o IT/PSAP para estimar la PAI.';
+  }
+
+  return _resultado({lapStatus,grado,ddPresente,cr,cat,hl,sl,ll});
 }
 
-function _evalSupl(sdPos,larsPos,laviPos,ivrtPos,hasSD,hasLARS,hasLAVi,hasIVRT){
-  const elev=[larsPos,sdPos,laviPos,ivrtPos===true?true:null].filter(v=>v===true).length;
-  const disp=[hasLARS,hasSD,hasLAVi,hasIVRT].filter(Boolean).length;
-  if (disp===0) return 'sin_datos';
-  if (elev>=1)  return 'elevada';
-  return 'normal';
-}
-
+// Figura 8 — fibrilación auricular
 function _algo_FA(v){
-  const cr=v.cr;
+  const cr = v.cr;
   let e1=null,e2=null,e3=null,e4=null;
-  if(v.hasE){e1=v.E>=100;cr.push({grupo:'fa',lbl:`E mitral ${Math.round(v.E)} cm/s (\u2265100)`,pos:e1,nd:false});}
-  else cr.push({grupo:'fa',lbl:"E mitral (\u2265100 cm/s)",pos:false,nd:true});
-  if(v.eeSep!=null){e2=v.eeSep>11;cr.push({grupo:'fa',lbl:`E/e\u2019 septal ${v.eeSep.toFixed(1)} (>11)`,pos:e2,nd:false});}
-  else cr.push({grupo:'fa',lbl:"E/e\u2019 septal (>11)",pos:false,nd:true});
-  if(v.hasTR){e3=v.TR>2.8;cr.push({grupo:'fa',lbl:`TR ${v.TR.toFixed(2)} m/s (>2.8)`,pos:e3,nd:false});}
-  else if(v.hasPSAP){e3=v.PSAP>35;cr.push({grupo:'fa',lbl:`PSAP ${Math.round(v.PSAP)} mmHg (>35)`,pos:e3,nd:false});}
-  else cr.push({grupo:'fa',lbl:"TR/PSAP no disponible",pos:false,nd:true});
-  if(v.hasDT){e4=v.DT<=160;cr.push({grupo:'fa',lbl:`DT ${v.DT} ms (\u2264160)`,pos:e4,nd:false});}
-  else cr.push({grupo:'fa',lbl:"DT mitral (\u2264160 ms)",pos:false,nd:true});
-  const nPos=[e1,e2,e3,e4].filter(v=>v===true).length;
-  const nDisp=[e1,e2,e3,e4].filter(v=>v!==null).length;
-  if(nDisp===0) return _resultado_FA({lapStatus:'sin_datos',cr,hl:'FA — datos insuficientes',sl:'Parametros insuficientes para estimar LAP.',ll:'Presiones de llenado (PAI): datos insuficientes'});
-  if(nPos>=3)   return _resultado_FA({lapStatus:'elevada',cr,hl:'Disfuncion diastolica — FA (LAP elevada)',sl:'Patron de flujo diastolico mitral no valorable por fibrilacion auricular. Indicadores de presiones de llenado del VI elevadas.',ll:'Presiones de llenado (PAI): elevadas'});
-  if(nPos<=1&&nDisp>=2) return _resultado_FA({lapStatus:'normal',cr,hl:'Fibrilacion auricular — LAP probablemente normal',sl:'Patron de flujo diastolico mitral no valorable por fibrilacion auricular. Sin evidencia de elevacion de presiones de llenado del VI.',ll:'Presiones de llenado (PAI): normales'});
-  if(v.hasLARS) cr.push({grupo:'fa_supl',lbl:`LARS ${v.LARS.toFixed(1)}% (<18%)`,pos:v.larsPos,nd:false});
-  else cr.push({grupo:'fa_supl',lbl:"LARS no disponible",pos:false,nd:true});
-  if(v.hasSD) cr.push({grupo:'fa_supl',lbl:`S/D ${v.SD.toFixed(2)} (<1)`,pos:v.sdPos_FA,nd:false});
-  else cr.push({grupo:'fa_supl',lbl:"S/D pulmonar no disponible",pos:false,nd:true});
-  if(!v.hasLARS&&!v.hasSD) return _resultado_FA({lapStatus:'indeterminado',cr,hl:'FA — LAP indeterminada (2 criterios, sin suplementarios)',sl:'Patron de flujo diastolico mitral no valorable por fibrilacion auricular. No fue posible determinar el estado de las presiones de llenado.',ll:'Presiones de llenado (PAI): indeterminado'});
-  if(v.larsPos===true||v.sdPos_FA===true) return _resultado_FA({lapStatus:'elevada',cr,hl:'Disfuncion diastolica — FA (LAP elevada)',sl:'Patron de flujo diastolico mitral no valorable por fibrilacion auricular. 2 criterios pilares con suplementario positivo. Presiones de llenado elevadas.',ll:'Presiones de llenado (PAI): elevadas'});
-  return _resultado_FA({lapStatus:'indeterminado',cr,hl:'FA — LAP indeterminada (2 criterios, suplementarios negativos)',sl:'Patron de flujo diastolico mitral no valorable por fibrilacion auricular. 2 criterios pilares sin soporte de parametros adicionales disponibles.',ll:'Presiones de llenado (PAI): indeterminado'});
+  if(v.hasE){e1=v.E>=100;cr.push({grupo:'fa',lbl:`E mitral ${Math.round(v.E)} cm/s (≥100)`,pos:e1,nd:false});}
+  else cr.push({grupo:'fa',lbl:'E mitral (≥100 cm/s)',pos:false,nd:true});
+  if(v.eeSep!=null){e2=v.eeSep>11;cr.push({grupo:'fa',lbl:`E/e′ septal ${v.eeSep.toFixed(1)} (>11)`,pos:e2,nd:false});}
+  else cr.push({grupo:'fa',lbl:'E/e′ septal (>11)',pos:false,nd:true});
+  if(v.usaPSAP){e3=v.PSAP>35;cr.push({grupo:'fa',lbl:`PSAP ${Math.round(v.PSAP)} mmHg (>35)`,pos:e3,nd:false});}
+  else if(v.hasTR){e3=v.TR>2.8;cr.push({grupo:'fa',lbl:`IT ${v.TR.toFixed(2)} m/s (>2.8)`,pos:e3,nd:false});}
+  else cr.push({grupo:'fa',lbl:'IT/PSAP no disponible',pos:false,nd:true});
+  if(v.hasDT){e4=v.DT<=160;cr.push({grupo:'fa',lbl:`DT ${v.DT} ms (≤160)`,pos:e4,nd:false});}
+  else cr.push({grupo:'fa',lbl:'DT mitral (≤160 ms)',pos:false,nd:true});
+  const crit=[e1,e2,e3,e4];
+  const nPos=crit.filter(x=>x===true).length;
+  const nNd =crit.filter(x=>x===null).length;
+  const CAT='Fibrilación auricular';
+  const BASE='Patrón de llenado mitral no gradable por fibrilación auricular. ';
+  if(nNd===4) return _resultado_FA({lapStatus:'sin_datos',cr,cat:CAT,hl:'FA — datos insuficientes',
+    sl:'Ingrese E, E/e′ septal, IT/PSAP o DT para estimar la PAI.',ll:'Presiones de llenado (PAI): datos insuficientes'});
+
+  // Suplementarios (solo deciden con exactamente 2 criterios positivos)
+  const larsPos = v.hasLARS ? v.LARS < 18 : null;
+  const sdPos   = v.hasSD ? v.SD < 1 : null;
+  const imcPos  = v.imc30 === true ? true : v.imc30 === false ? false : null;
+  const s=[larsPos,sdPos,imcPos];
+  const sPos=s.filter(x=>x===true).length, sNd=s.filter(x=>x===null).length;
+  const porSupl = k => k>=2 ? 'elevada' : k===0 ? 'normal' : 'indeterminado';
+  const sOut=new Set(); for(let k=sPos;k<=sPos+sNd;k++) sOut.add(porSupl(k));
+  const suplRes=_unico(sOut);
+  const porCrit = n => n>=3 ? 'elevada' : n<=1 ? 'normal' : suplRes;
+  const out=new Set(); for(let n=nPos;n<=nPos+nNd;n++) out.add(porCrit(n));
+  const lap=_unico(out);
+
+  if(nPos<=2 && nPos+nNd>=2){
+    if(v.hasLARS) cr.push({grupo:'fa_supl',lbl:`LARS ${v.LARS.toFixed(1)}% (<18%)`,pos:larsPos,nd:false});
+    else cr.push({grupo:'fa_supl',lbl:'LARS no disponible',pos:false,nd:true});
+    if(v.hasSD) cr.push({grupo:'fa_supl',lbl:`S/D ${v.SD.toFixed(2)} (<1)`,pos:sdPos,nd:false});
+    else cr.push({grupo:'fa_supl',lbl:'S/D pulmonar no disponible',pos:false,nd:true});
+    if(imcPos!==null) cr.push({grupo:'fa_supl',lbl:`IMC ${imcPos?'>30':'≤30'} kg/m²`,pos:imcPos,nd:false});
+    else cr.push({grupo:'fa_supl',lbl:'IMC >30 no informado',pos:false,nd:true});
+  }
+
+  if(lap==='elevada') return _resultado_FA({lapStatus:'elevada',cr,cat:CAT,hl:'FA — PAI elevada',
+    sl:BASE+(nPos>=3?`${nPos} de 4 criterios positivos.`:'2 criterios positivos con al menos 2 de 3 suplementarios (LARS, S/D, IMC).')+' Presiones de llenado del VI elevadas.',
+    ll:'Presiones de llenado (PAI): elevadas'});
+  if(lap==='normal') return _resultado_FA({lapStatus:'normal',cr,cat:CAT,hl:'FA — PAI normal',
+    sl:BASE+'Sin evidencia de elevación de las presiones de llenado del VI.',ll:'Presiones de llenado (PAI): normales'});
+  return _resultado_FA({lapStatus:'indeterminado',cr,cat:CAT,hl:'FA — PAI indeterminada',
+    sl:BASE+(nNd>0?`Falta${nNd>1?'n':''} ${nNd} de los 4 criterios y el resultado depende de ${nNd>1?'ellos':'él'}.`
+      :'2 de 4 criterios positivos: se requieren al menos 2 de 3 suplementarios (LARS <18%, S/D <1, IMC >30) para PAI elevada, o los 3 negativos para PAI normal.'),
+    ll:'Presiones de llenado (PAI): indeterminadas'});
 }
 
-function _resultado(o){return{lapStatus:o.lapStatus,grado:o.grado,ddPresente:o.ddPresente,criterios:o.cr,headline:o.hl,sublabel:o.sl,lapLabel:o.ll};}
-function _resultado_FA(o){return{lapStatus:o.lapStatus,grado:null,ddPresente:null,criterios:o.cr,headline:o.hl,sublabel:o.sl,lapLabel:o.ll};}
+function _resultado(o){return{lapStatus:o.lapStatus,grado:o.grado,ddPresente:o.ddPresente,criterios:o.cr,categoria:o.cat,headline:o.hl,sublabel:o.sl,lapLabel:o.ll};}
+function _resultado_FA(o){return{lapStatus:o.lapStatus,grado:null,ddPresente:null,criterios:o.cr,categoria:o.cat,headline:o.hl,sublabel:o.sl,lapLabel:o.ll};}
+
+// H2FPEF — categorías por puntaje (Reddy 2018; ASE 2025, sección 16.D)
+function h2clase(total){ return total <= 1 ? 'low' : total <= 5 ? 'mid' : 'high'; }
 // ══════════════════════════════════════════════
 // ESTADO UI
 // ══════════════════════════════════════════════
@@ -1183,6 +1287,11 @@ function setChip(el){
   el.classList.add('on');
   markStale();
   updateContextHints();
+  if(group==='ritmo' && el.dataset.val==='fa'){
+    // En FA, DT e IMC forman parte del algoritmo (Fig. 8): mostrar el panel donde están
+    document.getElementById('suplBtn').classList.add('open');
+    document.getElementById('suplBody').classList.add('open');
+  }
 }
 
 function updateContextHints(){
@@ -1199,13 +1308,15 @@ function updateContextHints(){
   const fa=chip('ritmo')==='fa';
   const aField=document.getElementById('inp-A');
   const aHide=document.getElementById('fa-hide-a');
-  const dtField=document.getElementById('dt-field');
+  const dtField=document.getElementById('fa-extra');
   aField.disabled=fa; aField.style.opacity=fa?'.4':'1';
   aHide.style.display=fa?'':'none';
   dtField.style.display=fa?'':'none';
+  document.getElementById('ms-field').style.display=fa?'none':'';
 }
 
 function setAI(btn,mode){
+  if(mode!==_aiMode) document.getElementById('inp-LAVi').value='';  // cambia la unidad
   _aiMode=mode;
   btn.closest('.aitg').querySelectorAll('.aio').forEach(b=>b.classList.remove('on'));
   btn.classList.add('on');
@@ -1215,7 +1326,7 @@ function setAI(btn,mode){
   const inp=document.getElementById('inp-LAVi');
   if(mode==='area'){
     lbl.textContent='Area AI';unit.textContent='cm\u00b2';
-    hint.textContent='Umbral >20 cm\u00b2 \u2248 LAVi >34';
+    hint.textContent='No entra en el c\u00e1lculo \u00b7 ASE 2025 usa LAVi';
     inp.placeholder='\u2014';
   } else {
     lbl.textContent='LAVi';unit.textContent='ml/m\u00b2';
@@ -1231,9 +1342,13 @@ function toggleEsc(){
   btn.classList.toggle('open');
   panel.classList.toggle('open');
 }
+let _esc = null; // escenario especial activo: {key,name,hint}
+const ESC_EXCLUIDOS = ['mac','mr','ms','ph','constric','htx','lvad']; // fuera del algoritmo general (Fig. 3)
 function setEsc(el,key,hint){
   document.querySelectorAll('.esc-opt').forEach(o=>o.classList.remove('on'));
   el.classList.add('on');
+  _esc = key ? {key, name: el.textContent.trim(), hint} : null;
+  markStale();
   if(key) gaEvent('escenario_especial', { escenario: key, app_version: APP_VERSION });
   const badge=document.getElementById('escBadge');
   const hintEl=document.getElementById('escHint');
@@ -1309,6 +1424,9 @@ function onPsapManual(){
 function resetForm(){
   ['inp-E','inp-A','inp-eSep','inp-eLat','inp-LAVi','inp-TR','inp-PSAP','inp-LARS','inp-SD','inp-IVRT','inp-DT']
     .forEach(id=>{ const el=document.getElementById(id); if(el)el.value=''; });
+  setAI(document.querySelector('.aio'),'vol');
+  document.querySelectorAll('[data-group="imc"]').forEach(c=>c.classList.remove('on'));
+  document.querySelectorAll('[data-group="metsup"]').forEach(c=>c.classList.toggle('on',c.dataset.val==='ne'));
   document.getElementById('resultWrap').style.display='none';
   document.getElementById('staleBar').classList.remove('show');
   _stale=false; _calculado=false;
@@ -1325,6 +1443,7 @@ function resetForm(){
   document.querySelector('[data-val="2"]').classList.add('on');
   setEsc(document.querySelector('.esc-opt'),'','');
   updateContextHints();
+  h2reset();
 }
 
 // ══════════════════════════════════════════════
@@ -1339,7 +1458,7 @@ function calcular(){
   document.getElementById('staleBar').classList.remove('show');
 
   // Validar que haya al menos un parámetro ingresado
-  const camposMain=['inp-E','inp-eSep','inp-eLat','inp-TR','inp-PSAP','inp-LAVi'];
+  const camposMain=['inp-E','inp-A','inp-eSep','inp-eLat','inp-TR','inp-PSAP','inp-LAVi','inp-LARS','inp-SD','inp-IVRT','inp-DT'];
   const hayDatos=camposMain.some(id=>{const el=document.getElementById(id);return el&&el.value.trim()!=='';});
   if (!hayDatos){
     alert('Ingrese al menos un par\u00e1metro para calcular.');
@@ -1350,18 +1469,24 @@ function calcular(){
   const feviReducida = chip('fevi')==='red';
   const grupoEdad = parseInt(chip('edad')||'2');
 
-  // LAVi: en modo área se pasa null al motor (no hay conversión confiable)
-  // El hint ">20 cm²" es solo orientativo para el usuario; el motor no usa área directamente
-  let laviVal = _aiMode==='area' ? null : v('inp-LAVi');
+  // LAVi: en modo área se pasa null al motor (ASE 2025 no define corte por área);
+  // el valor se muestra en el resultado como dato no utilizado
+  const laviVal = _aiMode==='area' ? null : v('inp-LAVi');
+  const imc = chip('imc');
+  const ms = chip('metsup');
 
   const params = {
     ritmoFA, feviReducida, grupoEdad,
     eSep: v('inp-eSep'), eLat: v('inp-eLat'),
     E: v('inp-E'), A: ritmoFA?null:v('inp-A'),
     TR: v('inp-TR'), PSAP: v('inp-PSAP'),
+    psapManual: !_psapAutoCalc && v('inp-PSAP')!=null,  // PSAP medida (no derivada de IT)
     LAVi: laviVal,
+    areaAI: _aiMode==='area' ? v('inp-LAVi') : null,
     LARS: v('inp-LARS'), SD: v('inp-SD'),
-    IVRT: v('inp-IVRT'), DT: v('inp-DT'),
+    IVRT: v('inp-IVRT'), DT: ritmoFA?v('inp-DT'):null,
+    imc30: ritmoFA ? (imc==='si'?true:imc==='no'?false:null) : null,
+    metSupl: ritmoFA ? null : (ms==='pos'?true:ms==='neg'?false:null),
   };
 
   const res = ase2025_motor(params);
@@ -1399,18 +1524,19 @@ function renderResultado(res, params){
   const lap=res.lapStatus;
   const grado=res.grado;
 
+  // DD por Fig. 2 con PAI normal y sin criterios de Grado I
+  const ddSinGrado = lap==='normal' && !grado && res.ddPresente===true && !params.feviReducida;
+
   // Clases semánticas
-  const cls = lap==='elevada'?'elev':lap==='normal'&&grado==='I'?'gr1':lap==='normal'?'norm':'indet';
-  const badgeTxt = grado||( lap==='normal'?'N':lap==='elevada'?'DD':'?' );
+  const cls = lap==='elevada'?'elev':(lap==='normal'&&grado==='I')||ddSinGrado?'gr1':lap==='normal'?'norm':'indet';
+  const badgeTxt = grado||( ddSinGrado?'DD':lap==='normal'?'N':lap==='elevada'?(params.ritmoFA?'\u2191':'DD'):'?' );
   const paiTxt = res.lapLabel.replace('Presiones de llenado (PAI): ','PAI ');
 
   // Aplicar estilos
   document.getElementById('rc').className='rc '+cls;
   document.getElementById('rh').className='rh '+cls;
   document.getElementById('dxcat').className='dxcat '+cls;
-  document.getElementById('dxcat').textContent=lap==='elevada'||lap==='normal'?'Disfuncion diastolica':'Funcion diastolica';
-  if(lap==='normal'&&!grado) document.getElementById('dxcat').textContent='Funcion diastolica';
-  if(lap==='indeterminado'||lap==='sin_datos') document.getElementById('dxcat').textContent='Resultado';
+  document.getElementById('dxcat').textContent=res.categoria;
 
   document.getElementById('dxtitle').textContent=res.headline;
   document.getElementById('dxsub').textContent=res.sublabel;
@@ -1420,6 +1546,8 @@ function renderResultado(res, params){
   document.getElementById('pdot').className='pdot '+cls;
   document.getElementById('paitxt').textContent=paiTxt;
 
+  renderAvisos(params);
+
   // E/A row
   const ea = params.E && params.A && params.A>0 ? params.E/params.A : null;
   const eaRow=document.getElementById('eaRow');
@@ -1428,7 +1556,7 @@ function renderResultado(res, params){
     document.getElementById('eaVal').textContent=ea.toFixed(2);
     const concEl=document.getElementById('eaConc');
     concEl.className='conc '+cls;
-    const concTxt = grado==='III'?`Grado III \u00b7 E/A \u22652 (patron restrictivo)`
+    const concTxt = grado==='III'?`Grado III \u00b7 E/A \u22652 (patr\u00f3n restrictivo)`
       :grado==='II'?`Grado II \u00b7 E/A <2`
       :grado==='I'?`Grado I \u00b7 E/A \u22640.8 + PAI normal`:'—';
     concEl.textContent=concTxt;
@@ -1439,8 +1567,8 @@ function renderResultado(res, params){
   // Parámetros
   const grid=document.getElementById('pgrid');
   grid.innerHTML='';
-  const f3Crs=res.criterios.filter(c=>c.grupo==='f3');
-  const suplCrs=res.criterios.filter(c=>c.grupo==='supl'||c.grupo==='fa'||c.grupo==='fa_supl');
+  const f3Crs=res.criterios.filter(c=>c.grupo==='f3'||c.grupo==='fa');
+  const suplCrs=res.criterios.filter(c=>c.grupo==='supl'||c.grupo==='fa_supl');
 
   const renderParam=(c)=>{
     const cls=c.nd?'nd':c.pos===true?'abn':c.pos===false?'ok':'nd';
@@ -1452,8 +1580,38 @@ function renderResultado(res, params){
     grid.appendChild(d);
   };
 
-  if(f3Crs.length){ const h=document.createElement('div');h.className='plbl';h.textContent='Parametros pilares';grid.appendChild(h); f3Crs.forEach(renderParam); }
-  if(suplCrs.length){ const h=document.createElement('div');h.className='supl-header';h.textContent='Parametros adicionales';grid.appendChild(h); suplCrs.forEach(renderParam); }
+  if(f3Crs.length){ const h=document.createElement('div');h.className='plbl';h.textContent=params.ritmoFA?'Criterios (Fig. 8)':'Par\u00e1metros pilares';grid.appendChild(h); f3Crs.forEach(renderParam); }
+  if(suplCrs.length){ const h=document.createElement('div');h.className='supl-header';h.textContent='Par\u00e1metros adicionales';grid.appendChild(h); suplCrs.forEach(renderParam); }
+}
+
+// ══════════════════════════════════════════════
+// AVISOS DEL RESULTADO
+// ══════════════════════════════════════════════
+const RANGOS = { // [etiqueta, mín, máx, unidad] — rangos de plausibilidad, no cortes diagnósticos
+  E:['Onda E',20,250,'cm/s'], A:['Onda A',10,250,'cm/s'],
+  eSep:['e\u2032 septal',1.5,25,'cm/s'], eLat:['e\u2032 lateral',1.5,30,'cm/s'],
+  TR:['Vel m\u00e1x IT',1,6,'m/s'], PSAP:['PSAP',10,150,'mmHg'],
+  LAVi:['LAVi',8,150,'ml/m\u00b2'], LARS:['LARS',1,70,'%'], SD:['S/D',0.1,4,''],
+  IVRT:['IVRT',20,250,'ms'], DT:['DT',50,500,'ms']
+};
+function fueraDeRango(params){
+  return Object.keys(RANGOS).filter(k=>params[k]!=null && (params[k]<RANGOS[k][1] || params[k]>RANGOS[k][2]))
+    .map(k=>{ const r=RANGOS[k]; return `${r[0]} ${params[k]} ${r[3]}`.trim()+` (esperable ${r[1]}\u2013${r[2]})`; });
+}
+function renderAvisos(params){
+  const box=document.getElementById('avisos');
+  let html='';
+  if(_esc){
+    html+=`<div class="aviso esc"><strong>Escenario: ${_esc.name}.</strong> `+
+      (ESC_EXCLUIDOS.includes(_esc.key)
+        ? 'La gu\u00eda excluye este escenario del algoritmo general; el resultado de arriba es solo orientativo. '
+        : 'Las velocidades anulares son menos precisas en este escenario; interprete el resultado con cautela. ')+
+      _esc.hint+'</div>';
+  }
+  const raros=fueraDeRango(params);
+  if(raros.length) html+=`<div class="aviso warn"><strong>Revise unidades o tipeo:</strong> ${raros.join(' \u00b7 ')}.</div>`;
+  if(params.areaAI!=null) html+=`<div class="aviso info">\u00c1rea AI ${params.areaAI} cm\u00b2: no entra en el c\u00e1lculo (ASE 2025 utiliza LAVi &gt;34 ml/m\u00b2).</div>`;
+  box.innerHTML=html;
 }
 
 // ══════════════════════════════════════════════
@@ -1520,9 +1678,7 @@ function _h2doLog(){
   _h2lastPayload = sig;
 
   const prob = H2PR[Math.min(total,9)];
-  let clase = 'baja';
-  if(prob >= 30 && prob <= 80) clase = 'intermedia';
-  else if(prob > 80) clase = 'alta';
+  const clase = {low:'baja',mid:'intermedia',high:'alta'}[h2clase(total)];
 
   const data = {
     tipo: 'h2fpef',
@@ -1576,6 +1732,7 @@ function closeModalOutside(e){ if(e.target===document.getElementById('modalOverl
 // REF + DISCLAIMER
 // ══════════════════════════════════════════════
 function toggleDisclaimer(e){ e.preventDefault(); document.getElementById('disclaimer').classList.toggle('open'); }
+function verPrivacidad(e){ e.preventDefault(); const d=document.getElementById('disclaimer'); d.classList.add('open'); d.scrollIntoView({behavior:'smooth',block:'center'}); }
 
 // ══════════════════════════════════════════════
 // INIT
@@ -1593,15 +1750,15 @@ document.getElementById('footerVersion').textContent = 'v' + APP_VERSION;
 // ══════════════════════════════════════════════
 const H2S = {h:false,ht:false,fa:false,age:false,ph:false,ee:false};
 const H2P = {h:2,ht:1,fa:3,age:1,ph:1,ee:1};
-const H2PR= [1,2,5,15,30,50,72,86,95,99];
+const H2PR= [1,2,5,15,30,50,72,86,95,99]; // solo para el log; no se muestra (pendiente de verificar contra Reddy 2018)
+const H2M = {};  // variables que el usuario marcó a mano: el autocompletado no las pisa
 let _h2ctx = {lapStatus:'',grado:null};
 
 function h2calcScore(){ return Object.keys(H2S).reduce((a,k)=>a+(H2S[k]?H2P[k]:0),0); }
 
 function h2sv(key,val,btn){
   H2S[key]=val;
-  btn.closest('.h2tog').querySelectorAll('.h2tb').forEach(b=>b.classList.remove('on'));
-  btn.classList.add('on');
+  H2M[key]=true;
   h2updateRow(key);
   h2updateScore();
   h2updateChip();
@@ -1614,6 +1771,16 @@ function h2updateRow(key){
   const on = H2S[key];
   dot.className = 'h2vstate '+(on?'on':'off');
   vr.classList.toggle('h2present', on);
+  const btns = vr.querySelectorAll('.h2tb');  // [No, Sí]
+  btns[0].classList.toggle('on', !on);
+  btns[1].classList.toggle('on', on);
+}
+
+function h2reset(){
+  Object.keys(H2S).forEach(k=>{ H2S[k]=false; delete H2M[k]; h2updateRow(k); });
+  _h2ctx={lapStatus:'',grado:null};
+  h2updateChip();
+  if(document.getElementById('h2panel').classList.contains('open')) h2updateScore();
 }
 
 function h2updateChip(){
@@ -1630,13 +1797,10 @@ function h2updateChip(){
 
 function h2updateScore(){
   const total=h2calcScore();
-  const prob=H2PR[Math.min(total,9)];
   const fill=document.getElementById('h2fill');
   fill.style.width=Math.max(Math.round(total/9*100),4)+'%';
-  let cls;
-  if(prob<30){cls='low';fill.style.background='var(--g6)';}
-  else if(prob<=80){cls='mid';fill.style.background='var(--a6)';}
-  else{cls='high';fill.style.background='var(--r6)';}
+  const cls=h2clase(total);  // 0–1 baja · 2–5 intermedia · ≥6 alta
+  fill.style.background=cls==='low'?'var(--g6)':cls==='mid'?'var(--a6)':'var(--r6)';
   const box=document.getElementById('h2sbox');
   const sn=document.getElementById('h2sn');
   const sp=document.getElementById('h2sprob');
@@ -1663,25 +1827,25 @@ function h2updateScore(){
   }
 
   if(cls==='low'){
-    sp.textContent='Probabilidad baja de ICFEp (~'+prob+'%)';
+    sp.textContent='Probabilidad baja de ICFEp (score 0\u20131)';
     si.textContent='El H₂FPEF tiene alto valor predictivo negativo en este rango. La evaluación ecográfica agrega poco para excluir ICFEp (Rahi et al, JACC CI 2026).';
   } else if(cls==='mid'){
-    sp.textContent='Probabilidad intermedia de ICFEp (~'+prob+'%)';
+    sp.textContent='Probabilidad intermedia de ICFEp (score 2\u20135)';
     si.textContent='En la zona intermedia, el resultado diastólico ASE 2025 mejora la precisión diagnóstica (NRI 1.38, p<0.001). Se recomienda integrar ambos. Si el resultado es normal al reposo, considere eco de esfuerzo.';
   } else {
-    sp.textContent='Probabilidad alta de ICFEp (~'+prob+'%)';
+    sp.textContent='Probabilidad alta de ICFEp (score \u22656)';
     si.textContent='Alta probabilidad. El diagnóstico de ICFEp es probable en el contexto clínico adecuado. La evaluación ASE 2025 aporta confirmación y permite gradación de la disfunción diastólica.';
   }
   // Integración ASE
   const aseBlock=document.getElementById('h2ase');
   const aseBody=document.getElementById('h2asebody');
   const lap=_h2ctx.lapStatus, grado=_h2ctx.grado;
-  if(prob<30||!lap){aseBlock.classList.remove('show');return;}
+  if(cls==='low'||!lap){aseBlock.classList.remove('show');return;}
   aseBlock.classList.add('show');
   let msg='';
-  if(lap==='elevada') msg=' El resultado diastólico ASE 2025 muestra <span class="hbadge e">PAI elevada · Grado '+grado+'</span> — confirma elevación de presiones de llenado y refuerza el diagnóstico de ICFEp.';
+  if(lap==='elevada') msg=' El resultado diastólico ASE 2025 muestra <span class="hbadge e">PAI elevada'+(grado?' · Grado '+grado:'')+'</span> — confirma elevación de presiones de llenado y refuerza el diagnóstico de ICFEp.';
   else if(lap==='normal'&&grado==='I') msg=' El resultado diastólico muestra <span class="hbadge n">Grado I · PAI normal</span> — relajación deteriorada sin elevación de PAI al reposo. Dado el score, se recomienda eco de esfuerzo para descartar elevación inducida por ejercicio.';
-  else if(lap==='normal') msg=' El resultado diastólico muestra <span class="hbadge n">Función normal</span> — discordante con el score H₂FPEF. Considere eco de esfuerzo o cateterismo derecho.';
+  else if(lap==='normal') msg=' El resultado diastólico muestra <span class="hbadge n">PAI normal en reposo</span> — discordante con el score H₂FPEF. Considere eco de esfuerzo o cateterismo derecho.';
   else msg=' El resultado diastólico es <span class="hbadge i">Indeterminado</span>. En el contexto de score '+(cls==='mid'?'intermedio':'alto')+', completá los parámetros ecográficos o considerá evaluación de esfuerzo.';
   aseBody.innerHTML=msg;
 }
@@ -1704,46 +1868,26 @@ function toggleH2(){
 }
 
 function h2autoFill(params,res){
-  // FA
-  H2S.fa=!!params.ritmoFA;
-  const fa0=document.getElementById('h2fa0'),fa1=document.getElementById('h2fa1');
-  if(fa0&&fa1){fa0.classList.toggle('on',!H2S.fa);fa1.classList.toggle('on',H2S.fa);}
-  // PSAP
-  H2S.ph=params.PSAP!=null&&params.PSAP>35;
-  const ph0=document.getElementById('h2ph0'),ph1=document.getElementById('h2ph1');
-  if(ph0&&ph1){ph0.classList.toggle('on',!H2S.ph);ph1.classList.toggle('on',H2S.ph);}
-  // E/e' septal
-  const hasE=params.E!=null&&!isNaN(params.E),hasSep=params.eSep!=null&&!isNaN(params.eSep);
-  const eeSep=(hasE&&hasSep&&params.eSep>0)?params.E/params.eSep:null;
-  H2S.ee=eeSep!=null?eeSep>9:false;
-  const ee0=document.getElementById('h2ee0'),ee1=document.getElementById('h2ee1');
-  if(ee0&&ee1){ee0.classList.toggle('on',!H2S.ee);ee1.classList.toggle('on',H2S.ee);}
-  // Edad >60 — auto-deducible solo en rangos extremos
-  //   '1' (20-39) → false definitivo
-  //   '3' (>65)   → true definitivo
-  //   '2' (40-65) → ambiguo, no tocar (queda lo que el usuario haya puesto)
-  if(params.grupoEdad === 1){
-    H2S.age = false;
-    const r=document.getElementById('h2vr-age');
-    if(r){
-      const btns=r.querySelectorAll('.h2tb');
-      btns[0].classList.add('on'); btns[1].classList.remove('on');
-    }
-  } else if(params.grupoEdad === 3){
-    H2S.age = true;
-    const r=document.getElementById('h2vr-age');
-    if(r){
-      const btns=r.querySelectorAll('.h2tb');
-      btns[0].classList.remove('on'); btns[1].classList.add('on');
-    }
-  }
+  // FA: el ritmo actual en FA suma siempre; en sinusal no se pisa una FA paroxística marcada a mano
+  if(params.ritmoFA) H2S.fa=true; else if(!H2M.fa) H2S.fa=false;
+  // PSAP >35 y E/e′ septal >9: se autocompletan salvo que el usuario los haya marcado
+  if(!H2M.ph) H2S.ph=params.PSAP!=null&&params.PSAP>35;
+  const eeSep=(params.E!=null&&params.eSep!=null&&params.eSep>0)?params.E/params.eSep:null;
+  if(!H2M.ee) H2S.ee=eeSep!=null&&eeSep>9;
+  // Obesidad: si se informó IMC >30 en el algoritmo de FA
+  if(params.imc30!=null&&!H2M.h) H2S.h=params.imc30;
+  // Edad >60 — deducible solo en rangos extremos (20–39 → no; >65 → sí); 40–65 queda como esté
+  if(params.grupoEdad===1) H2S.age=false;
+  else if(params.grupoEdad===3) H2S.age=true;
   // Contexto ASE
   _h2ctx={lapStatus:res.lapStatus,grado:res.grado};
-  // Actualizar estado visual de filas eco + edad
-  ['fa','ph','ee','age'].forEach(k=>h2updateRow(k));
+  Object.keys(H2S).forEach(k=>h2updateRow(k));
   h2updateChip();
   if(document.getElementById('h2panel').classList.contains('open')) h2updateScore();
 }
+
+// Estado inicial de los botones No/Sí
+Object.keys(H2S).forEach(k=>h2updateRow(k));
 
 </script>
 </body>
