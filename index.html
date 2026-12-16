@@ -1889,6 +1889,14 @@ function h2autoFill(params,res){
 // Estado inicial de los botones No/Sí
 Object.keys(H2S).forEach(k=>h2updateRow(k));
 
+// PWA: registrar el service worker y buscar versión nueva en cada apertura
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('service-worker.js',{updateViaCache:'none'})
+      .then(reg=>reg.update())
+      .catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>

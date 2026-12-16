@@ -8,7 +8,7 @@
  * - En activate → clients.claim() y se fuerza reload de las ventanas controladas
  */
 
-const VERSION = "v1.4.6";
+const VERSION = "v2.2.0";  // subir este valor en cada publicación para forzar la actualización
 const STATIC_CACHE = `df-static-${VERSION}`;
 const FONTS_CACHE  = `df-fonts-${VERSION}`;
 
@@ -61,11 +61,9 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     // Borrar caches viejos
     const keys = await caches.keys();
-    await Promise.all(
-      keys
-        .filter(k => k !== STATIC_CACHE && k !== FONTS_CACHE)
-        .map(k => caches.delete(k))
-    );
+    const viejos = keys.filter(k => k !== STATIC_CACHE && k !== FONTS_CACHE);
+    await Promise.all(viejos.map(k => caches.delete(k)));
+    const esActualizacion = viejos.length > 0;
 
     // Habilitar navigationPreload si está disponible
     if (self.registration.navigationPreload) {
@@ -75,8 +73,8 @@ self.addEventListener("activate", (event) => {
     // Tomar control inmediato
     await self.clients.claim();
 
-    // Forzar recarga de todas las ventanas controladas (auto-update visible)
-    try {
+    // Si reemplazó una versión anterior, recargar las ventanas abiertas para mostrar la nueva
+    if (esActualizacion) try {
       const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       for (const client of clients) {
         client.navigate(client.url).catch(() => {});
@@ -122,19 +120,23 @@ self.addEventListener("fetch", (event) => {
 // --- estrategias ---
 
 async function networkFirstHTML(event) {
+  const cache = await caches.open(STATIC_CACHE);
   try {
     // Usar navigationPreload si el navegador lo aporta
     const preload = await event.preloadResponse;
-    if (preload) return preload;
-
-    const netRes = await fetch(event.request, { cache: "no-store" });
-    const cache = await caches.open(STATIC_CACHE);
-    cache.put(event.request, netRes.clone());
+    const netRes = preload || await fetch(event.request, { cache: "no-store" });
+    if (netRes && netRes.ok) {
+      // Guardar la página recién bajada también como index.html,
+      // así la copia sin conexión es siempre la última versión
+      event.waitUntil(Promise.all([
+        cache.put(event.request, netRes.clone()),
+        cache.put(INDEX_HTML, netRes.clone())
+      ]).catch(() => {}));
+    }
     return netRes;
   } catch {
-    // Fallback a index.html del cache
-    const cache = await caches.open(STATIC_CACHE);
-    const fallback = await cache.match(INDEX_HTML);
+    // Sin conexión: la última página guardada
+    const fallback = (await cache.match(event.request)) || (await cache.match(INDEX_HTML));
     return fallback || new Response("Offline", { status: 503, statusText: "Service Unavailable" });
   }
 }
