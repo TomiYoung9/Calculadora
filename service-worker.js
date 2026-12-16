@@ -8,7 +8,7 @@
  * - En activate → clients.claim() y se fuerza reload de las ventanas controladas
  */
 
-const VERSION = "v2.2.0";  // subir este valor en cada publicación para forzar la actualización
+const VERSION = "v2.3.0";  // subir este valor en cada publicación para forzar la actualización
 const STATIC_CACHE = `df-static-${VERSION}`;
 const FONTS_CACHE  = `df-fonts-${VERSION}`;
 
