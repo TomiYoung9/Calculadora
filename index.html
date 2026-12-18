@@ -12,539 +12,460 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Calculadora de Función Diastólica — ASE 2025</title>
+<meta name="theme-color" content="#1E56C4">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="icons/favicon-16.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon-180.png">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 /* ══════════════════════════════════════════════
-   TOKENS
+   TOKENS — claro por defecto; oscuro según el sistema
+   (mismos nombres que la 2.3.0: el JS usa --g6, --a6, --r6)
 ══════════════════════════════════════════════ */
 :root {
-  --b6:#2563EB;--b7:#1D4ED8;--b5:#3B82F6;--b1:#DBEAFE;--b05:#EFF6FF;
-  --s9:#0F172A;--s8:#1E293B;--s7:#334155;--s6:#475569;--s5:#64748B;
-  --s4:#94A3B8;--s3:#CBD5E1;--s2:#E2E8F0;--s1:#F1F5F9;--s05:#F8FAFC;
-  --g8:#166534;--g7:#15803D;--g6:#16A34A;--g2:#BBF7D0;--g05:#F0FDF4;
-  --r8:#991B1B;--r7:#B91C1C;--r6:#DC2626;--r2:#FECDD3;--r05:#FFF1F2;
-  --a8:#92400E;--a7:#B45309;--a6:#D97706;--a2:#FDE68A;--a05:#FFFBEB;
-  --p8:#6B21A8;--p6:#9333EA;--p2:#E9D5FF;--p05:#FAF5FF;
-  --rr:8px;--rl:12px;--rxl:16px;
-  --ff:'DM Sans',system-ui,sans-serif;
-  --fm:'DM Mono',monospace;
-  --shadow-blue:0 1px 0 rgba(0,0,0,.1),0 4px 14px rgba(37,99,235,.35);
-  --shadow-blue-hover:0 1px 0 rgba(0,0,0,.12),0 6px 20px rgba(37,99,235,.45);
+  color-scheme: light;
+  --ctl:44px;
+  --bg:#F4F6F9; --surface:#FFFFFF; --raise:#FBFCFD; --on:#FFFFFF;
+  --ink:#0E1B2E; --ink-2:#2E3B52;
+  --b7:#163F8F;--b6:#1E56C4;--b5:#3A73DB;--b1:#DCE7FA;--b05:#EEF3FC;
+  --s9:#0E1B2E;--s8:#1C2A40;--s7:#2E3B52;--s6:#44526B;--s5:#5A6781;
+  --s4:#6E7A92;--s3:#C4CCD8;--s2:#DFE4EB;--s1:#EDF0F4;--s05:#F6F8FA;
+  --g8:#0F5A33;--g7:#13703F;--g6:#1A8A4E;--g2:#BFE8CF;--g05:#EEF9F2;
+  --r8:#8E1B1B;--r7:#B42323;--r6:#D02C2C;--r2:#F7CBCB;--r05:#FDF1F1;
+  --a8:#7A3A06;--a7:#9E4D08;--a6:#C9690C;--a2:#F6DDB4;--a05:#FEF7EC;
+  --p8:#5B2192;--p6:#7E3BC4;--p2:#E3D3F6;--p05:#F8F3FD;
+  --rr:10px;--rl:14px;--rxl:18px;
+  --ff:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --fm:'DM Mono',ui-monospace,'SF Mono',Menlo,monospace;
+  --shadow:0 1px 2px rgba(14,27,46,.06),0 4px 14px rgba(14,27,46,.06);
+  --shadow-pop:0 20px 60px rgba(14,27,46,.22);
+  --veil:rgba(14,27,46,.5);
+  --focus:#1E56C4;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --bg:#0A111D; --surface:#111A2A; --raise:#152034; --on:#FFFFFF;
+    --ink:#EEF2F8; --ink-2:#C9D2E1;
+    --b7:#A9C6FF;--b6:#5B92F5;--b5:#7AA7F7;--b1:#1C2F55;--b05:#14223D;
+    --s9:#F4F6FA;--s8:#E4E9F1;--s7:#CDD5E2;--s6:#B3BDCF;--s5:#9AA6BC;
+    --s4:#8591A8;--s3:#3C4A63;--s2:#26324A;--s1:#1A2538;--s05:#131D2F;
+    --g8:#9BE7BB;--g7:#6FD69C;--g6:#3DBF78;--g2:#1E5138;--g05:#0F2A1D;
+    --r8:#FFB4B4;--r7:#FF9090;--r6:#EF5B5B;--r2:#5C2424;--r05:#2B1416;
+    --a8:#FFD49A;--a7:#F7B65E;--a6:#E08A22;--a2:#5A3A12;--a05:#2A1E0D;
+    --p8:#DCC4FF;--p6:#A877F0;--p2:#3F2A63;--p05:#1F1630;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 6px 18px rgba(0,0,0,.25);
+    --shadow-pop:0 20px 60px rgba(0,0,0,.6);
+    --veil:rgba(3,7,14,.72);
+    --focus:#7AA7F7;
+  }
 }
 
 /* ══════════════════════════════════════════════
    BASE
 ══════════════════════════════════════════════ */
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{
-  font-family:var(--ff);
-  background:var(--s05);
-  color:var(--s8);
-  font-size:14px;
-  line-height:1.55;
-  -webkit-font-smoothing:antialiased;
-  min-height:100vh;
+  font-family:var(--ff);background:var(--bg);color:var(--s8);
+  font-size:15px;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;
 }
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* ══════════════════════════════════════════════
    LAYOUT
 ══════════════════════════════════════════════ */
-.app{max-width:720px;margin:0 auto;padding-bottom:4rem}
+.app{max-width:760px;margin:0 auto;padding-bottom:4rem}
 
 /* ══════════════════════════════════════════════
    HEADER
 ══════════════════════════════════════════════ */
 .header{
-  background:#fff;
-  border-bottom:1px solid var(--s2);
-  padding:16px 22px;
-  display:flex;align-items:center;gap:11px;
   position:sticky;top:0;z-index:20;
+  display:flex;align-items:center;gap:12px;
+  padding:14px max(16px, calc((100vw - 760px) / 2 + 22px));
+  background:color-mix(in srgb, var(--surface) 88%, transparent);
+  -webkit-backdrop-filter:saturate(1.4) blur(10px);backdrop-filter:saturate(1.4) blur(10px);
+  border-bottom:1px solid var(--s2);
 }
-.hico{
-  width:32px;height:32px;
-  background:var(--b6);border-radius:var(--rr);
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;
-}
-.hico svg{width:16px;height:16px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.htxt h1{font-size:14px;font-weight:600;color:var(--s9);letter-spacing:-.01em}
-.htxt p{font-size:11px;color:var(--s4);margin-top:1px}
+.hico{width:36px;height:36px;border-radius:10px;background:var(--ink);display:grid;place-items:center;flex-shrink:0}
+.hico svg{width:18px;height:18px;fill:none;stroke:var(--bg);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.htxt{min-width:0}
+.htxt h1{font-size:16px;font-weight:600;color:var(--ink);letter-spacing:-.015em;line-height:1.2}
+.htxt p{font-size:12px;color:var(--s5);margin-top:2px;font-family:var(--fm);letter-spacing:.02em}
 .header-actions{margin-left:auto;display:flex;align-items:center;gap:6px}
 .hbtn{
-  display:flex;align-items:center;gap:5px;
-  padding:5px 10px;
-  border:1px solid var(--s2);border-radius:var(--rr);
-  background:none;font-family:var(--ff);font-size:11px;font-weight:500;
-  color:var(--s5);cursor:pointer;white-space:nowrap;transition:all .12s;
+  display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;
+  border:1px solid var(--s2);border-radius:var(--rr);background:var(--surface);
+  font-size:13px;font-weight:500;color:var(--s6);cursor:pointer;white-space:nowrap;transition:border-color .12s,color .12s,background .12s;
 }
 .hbtn:hover{border-color:var(--b5);color:var(--b6)}
-.hbtn svg{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none}
-.hbtn-reset{color:var(--r7);border-color:var(--r2)}
-.hbtn-reset:hover{border-color:var(--r6);background:var(--r05)}
+.hbtn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none}
+.hbtn-reset{color:var(--r7)}
+.hbtn-reset:hover{border-color:var(--r6);color:var(--r7);background:var(--r05)}
+.preview-banner{
+  text-align:center;padding:8px 16px;font-size:13px;
+  background:var(--a05);color:var(--a8);border-bottom:1px solid var(--a2);
+}
 
 /* ══════════════════════════════════════════════
-   FORMULARIO
+   FORMULARIO — tarjetas numeradas
 ══════════════════════════════════════════════ */
-.fb{padding:14px 22px 0}
-
-/* Cards */
-.card{
-  background:#fff;border:1px solid var(--s2);
-  border-radius:var(--rl);margin-bottom:9px;overflow:hidden;
+.fb{padding:18px 22px 0;counter-reset:paso}
+.card{background:var(--surface);border:1px solid var(--s2);border-radius:var(--rl);margin-bottom:12px;overflow:hidden;box-shadow:var(--shadow)}
+.ch{display:flex;align-items:center;gap:10px;padding:12px 16px 4px}
+.fb > .card > .ch::before{
+  counter-increment:paso;content:counter(paso);
+  width:22px;height:22px;border-radius:50%;flex-shrink:0;display:grid;place-items:center;
+  background:var(--ink);color:var(--bg);font:600 12px/1 var(--fm);
 }
-.ch{
-  display:flex;align-items:center;gap:7px;
-  padding:8px 13px;border-bottom:1px solid var(--s1);background:var(--s05);
-}
-.chi{width:16px;height:16px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.chi svg{width:11px;height:11px;stroke:var(--b6);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.ct{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--s5)}
-.cb{padding:11px 13px}
+.chi{display:none}
+.ct{font-size:13px;font-weight:600;letter-spacing:.01em;color:var(--ink)}
+.cb{padding:10px 16px 16px}
 
-/* Chips */
-.clbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--s4);margin-bottom:4px}
-.chips{display:flex;gap:5px;flex-wrap:wrap}
+/* Chips (botones con aria-pressed) */
+/* sin mayúsculas: e′ y E son mediciones distintas */
+.clbl{font-size:13px;font-weight:600;color:var(--s6);margin-bottom:6px}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
 .chip{
-  padding:4px 11px;border-radius:20px;font-size:12px;font-weight:500;
-  border:1px solid var(--s2);background:#fff;color:var(--s5);
-  cursor:pointer;user-select:none;white-space:nowrap;transition:all .1s;
+  min-height:var(--ctl);padding:0 14px;border-radius:999px;font-size:14px;font-weight:500;
+  border:1px solid var(--s2);background:var(--surface);color:var(--s7);
+  cursor:pointer;user-select:none;white-space:nowrap;transition:background .1s,border-color .1s,color .1s;
 }
 .chip:hover{border-color:var(--b5);color:var(--b6)}
-.chip.on{background:var(--b6);border-color:var(--b6);color:#fff}
-.chip.on-amber{background:var(--a6);border-color:var(--a6);color:#fff}
-.ctx-row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px;margin-bottom:0}
+.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.chip.on-amber{background:var(--a6);border-color:var(--a6);color:var(--on)}
+.ctx-row{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:14px 28px;align-items:start}
+#chips-edad{flex-wrap:nowrap}
+#chips-edad .chip{flex:1;text-align:center;padding:0 10px}
 
-/* Escenarios colapsados */
-.esc-wrap{border-top:1px dashed var(--s2)}
+/* Escenarios */
+.esc-wrap{border-top:1px solid var(--s1)}
 .esc-btn{
-  display:flex;align-items:center;gap:6px;width:100%;
-  padding:8px 13px;background:none;border:none;
-  font-family:var(--ff);font-size:11px;font-weight:500;color:var(--s4);
-  cursor:pointer;text-align:left;transition:color .1s;
+  display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:0 16px;
+  background:none;border:none;font-size:14px;font-weight:500;color:var(--s6);cursor:pointer;text-align:left;
 }
 .esc-btn:hover{color:var(--b6)}
-.esc-btn .arr{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .15s;flex-shrink:0}
+.esc-btn .arr{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .15s;flex-shrink:0}
 .esc-btn.open .arr{transform:rotate(90deg)}
-.esc-badge{
-  display:inline-flex;align-items:center;gap:4px;margin-left:auto;
-  padding:2px 8px;border-radius:10px;font-size:10px;font-weight:600;
-  background:var(--p05);border:1px solid var(--p2);color:var(--p8);white-space:nowrap;
-}
-.esc-badge .bdot{width:5px;height:5px;border-radius:50%;background:var(--p6);flex-shrink:0}
-.esc-panel{display:none;padding:10px 13px 12px;border-top:1px solid var(--s1)}
+.esc-badge{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;background:var(--p05);border:1px solid var(--p2);color:var(--p8);white-space:nowrap}
+.esc-badge .bdot{width:6px;height:6px;border-radius:50%;background:var(--p6)}
+.esc-panel{display:none;padding:4px 16px 16px}
 .esc-panel.open{display:block}
-.esc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:5px}
+.esc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px}
 .esc-opt{
-  display:flex;align-items:center;gap:6px;padding:6px 9px;
-  border-radius:var(--rr);font-size:11px;font-weight:500;
-  border:1px solid var(--s2);background:#fff;color:var(--s5);
-  cursor:pointer;user-select:none;transition:all .1s;
+  display:flex;align-items:center;gap:8px;min-height:40px;padding:6px 10px;text-align:left;
+  border-radius:var(--rr);font-size:13px;font-weight:500;line-height:1.25;
+  border:1px solid var(--s2);background:var(--surface);color:var(--s7);cursor:pointer;
 }
 .esc-opt:hover{border-color:var(--p6);color:var(--p8);background:var(--p05)}
 .esc-opt.on{background:var(--p05);border-color:var(--p6);color:var(--p8)}
-.esc-dot{width:6px;height:6px;border-radius:50%;background:var(--s3);flex-shrink:0;transition:background .1s}
+.esc-dot{width:8px;height:8px;border-radius:50%;background:var(--s3);flex-shrink:0}
 .esc-opt.on .esc-dot{background:var(--p6)}
-.esc-hint{
-  margin-top:8px;padding:7px 10px;
-  background:var(--p05);border:1px solid var(--p2);
-  border-radius:var(--rr);font-size:11px;color:var(--p8);line-height:1.5;display:none;
-}
+.esc-hint{margin-top:10px;padding:10px 12px;background:var(--p05);border:1px solid var(--p2);border-radius:var(--rr);font-size:13px;color:var(--p8);line-height:1.5;display:none}
 .esc-hint.show{display:block}
 
-/* Fields */
-.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-.fg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
-.f{display:flex;flex-direction:column;gap:3px}
-.f label{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--s4)}
-.fr{
-  display:flex;align-items:center;
-  background:var(--s05);border:1px solid var(--s2);border-radius:var(--rr);
-  overflow:hidden;transition:border-color .1s,background .1s;
-}
-.fr:focus-within{border-color:var(--b5);background:#fff}
-.fr input{
-  flex:1;min-width:0;padding:7px 8px;
-  background:none;border:none;outline:none;
-  font-family:var(--fm);font-size:13px;font-weight:500;color:var(--s8);
-}
-.fr input::placeholder{color:var(--s3);font-weight:400;font-family:var(--ff)}
-.fu{padding:0 9px 0 0;font-size:11px;font-weight:500;color:var(--s4);white-space:nowrap}
-.fh{font-size:10px;color:var(--s4);margin-top:1px}
+/* Campos */
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.fg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.f{display:flex;flex-direction:column;gap:5px;min-width:0}
+.f label{font-size:13px;font-weight:600;color:var(--s6)}
+.fr{display:flex;align-items:center;min-height:var(--ctl);background:var(--raise);border:1px solid var(--s2);border-radius:var(--rr);overflow:hidden;transition:border-color .1s,box-shadow .1s}
+.fr:focus-within{border-color:var(--b6);background:var(--surface);box-shadow:0 0 0 3px var(--b1)}
+.fr input{flex:1;min-width:0;padding:8px 12px;background:none;border:none;outline:none;font-family:var(--fm);font-size:17px;font-weight:500;color:var(--ink);font-variant-numeric:tabular-nums}
+.fr input:disabled{cursor:not-allowed}
+.fr input::placeholder{color:var(--s3);font-weight:400}
+.fu{padding:0 12px 0 0;font-size:13px;font-weight:500;color:var(--s5);white-space:nowrap}
+.fh{font-size:12px;color:var(--s5);line-height:1.4}
 .fh.warn{color:var(--a7)}
 
-/* AI toggle inline */
-.ai-row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:end;margin-bottom:8px}
-.aitg-wrap{display:flex;flex-direction:column;gap:3px;margin-top:0}
-.aitg{
-  display:flex;border:1px solid var(--s2);border-radius:var(--rr);
-  overflow:hidden;background:var(--s05);height:35px;
-}
-.aio{
-  padding:0 12px;font-size:11px;font-weight:500;color:var(--s5);
-  cursor:pointer;background:none;border:none;font-family:var(--ff);
-  white-space:nowrap;transition:all .1s;
-}
-.aio.on{background:var(--b6);color:#fff}
+/* AI: LAVi / Área */
+.ai-row{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:start;margin-bottom:12px}
+.aitg-wrap{display:flex;flex-direction:column;gap:5px}
+.aitg{display:flex;border:1px solid var(--s2);border-radius:var(--rr);overflow:hidden;background:var(--raise);min-height:var(--ctl)}
+.aio{padding:0 14px;font-size:14px;font-weight:500;color:var(--s6);cursor:pointer;background:none;border:none;white-space:nowrap}
+.aio + .aio{border-left:1px solid var(--s2)}
+.aio.on{background:var(--ink);color:var(--bg)}
 .aio:not(.on):hover{background:var(--s1)}
 
-/* Suplementarios */
+/* Parámetros adicionales */
 .supl-btn{
-  display:flex;align-items:center;gap:6px;width:100%;
-  padding:8px 13px;background:none;border:none;
-  border-top:1px dashed var(--s2);
-  font-family:var(--ff);font-size:11px;font-weight:500;color:var(--s4);
-  cursor:pointer;text-align:left;transition:color .1s;
+  display:flex;align-items:center;gap:8px;width:100%;min-height:46px;padding:6px 16px;text-align:left;
+  background:none;border:none;border-top:1px solid var(--s1);font-size:14px;font-weight:500;color:var(--s6);cursor:pointer;line-height:1.35;
 }
 .supl-btn:hover{color:var(--b6)}
-.supl-btn svg{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .15s;flex-shrink:0}
+.supl-btn svg{width:14px;height:14px;stroke:currentColor;stroke-width:2;fill:none;transition:transform .15s;flex-shrink:0}
 .supl-btn.open svg{transform:rotate(90deg)}
-.supl-body{padding:11px 13px;border-top:1px solid var(--s1);display:none}
+.supl-body{padding:4px 16px 16px;display:none}
 .supl-body.open{display:block}
 
-/* Botón calcular */
+/* Calcular */
 .calc-btn{
-  width:100%;padding:14px 20px;margin-top:11px;
-  background:var(--b6);color:#fff;border:none;border-radius:var(--rl);
-  font-family:var(--ff);font-size:15px;font-weight:600;cursor:pointer;
-  display:flex;align-items:center;justify-content:center;gap:9px;
-  letter-spacing:-.01em;
-  box-shadow:var(--shadow-blue);
-  transition:all .12s;
+  width:100%;min-height:56px;padding:14px 20px;margin-top:6px;
+  background:var(--ink);color:var(--bg);border:none;border-radius:var(--rl);
+  font-size:17px;font-weight:600;letter-spacing:-.01em;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;gap:10px;box-shadow:var(--shadow);transition:transform .12s,box-shadow .12s;
 }
-.calc-btn:hover{background:var(--b7);box-shadow:var(--shadow-blue-hover);transform:translateY(-1px)}
-.calc-btn:active{transform:translateY(0);box-shadow:var(--shadow-blue)}
-.priv-note{font-size:11px;color:var(--s5);line-height:1.5;margin-top:8px;text-align:center}
-.priv-note a{color:var(--s6);text-decoration:underline}
-.priv-note a:hover{color:var(--b6)}
-.calc-btn svg{width:17px;height:17px;stroke:#fff;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.calc-btn:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(14,27,46,.22)}
+.calc-btn:active{transform:none}
+.calc-btn svg{width:18px;height:18px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0}
+.priv-note{display:flex;gap:10px;align-items:flex-start;margin:4px 0 12px;padding:10px 12px;border-radius:var(--rr);background:var(--b05);border:1px solid var(--b1);color:var(--s7);font-size:13px;line-height:1.5;text-align:left}
+.priv-note svg{width:18px;height:18px;flex-shrink:0;margin-top:1px;fill:none;stroke:var(--b6);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.priv-note strong{color:var(--ink);font-weight:600}
+.priv-note a{color:var(--b6);text-decoration:underline;white-space:nowrap}
+.calc-msg{display:none;margin-top:4px;margin-bottom:8px;padding:10px 12px;border-radius:var(--rr);background:var(--a05);border:1px solid var(--a2);color:var(--a8);font-size:14px;line-height:1.5}
+.calc-msg.show{display:block}
+.chips.need .chip{border-color:var(--a6);color:var(--a8);box-shadow:0 0 0 2px var(--a2)}
 
 /* ══════════════════════════════════════════════
    RESULTADO
 ══════════════════════════════════════════════ */
-.result-wrap{padding:14px 22px 0}
-.rc{border-radius:var(--rl);overflow:hidden;background:#fff;border:1px solid var(--s2);margin-bottom:2px}
-.rc.elev{border-color:var(--r2)}
-.rc.gr1{border-color:var(--a2)}
-.rc.norm{border-color:var(--g2)}
-.rc.indet{border-color:var(--s2)}
-
-/* Header resultado */
-.rh{padding:13px 15px 11px}
+.result-wrap{padding:18px 22px 0;scroll-margin-top:80px}
+.rc{border-radius:var(--rl);overflow:hidden;background:var(--surface);border:1px solid var(--s2);box-shadow:var(--shadow);border-top:5px solid var(--s3)}
+.rc.elev{border-top-color:var(--r6)}
+.rc.gr1{border-top-color:var(--a6)}
+.rc.norm{border-top-color:var(--g6)}
+.rc.indet{border-top-color:var(--s4)}
+.rh{padding:18px 18px 14px}
 .rh.elev{background:var(--r05)}
 .rh.gr1{background:var(--a05)}
 .rh.norm{background:var(--g05)}
 .rh.indet{background:var(--s05)}
-
-.rtop{display:flex;align-items:flex-start;gap:10px}
-.gbadge{
-  width:30px;height:30px;border-radius:50%;flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;
-  font-size:12px;font-weight:600;margin-top:1px;
-}
+.rtop{display:flex;align-items:flex-start;gap:14px}
+.gbadge{width:52px;height:52px;border-radius:14px;flex-shrink:0;display:grid;place-items:center;font:600 22px/1 var(--fm)}
 .gbadge.II,.gbadge.elev{background:var(--r2);color:var(--r8)}
-.gbadge.III{background:var(--r6);color:#fff}
+.gbadge.III{background:var(--r6);color:var(--on)}
 .gbadge.I,.gbadge.gr1{background:var(--a2);color:var(--a8)}
 .gbadge.N,.gbadge.norm{background:var(--g2);color:var(--g8)}
 .gbadge.indet{background:var(--s2);color:var(--s6)}
+.dxcat{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
+.dxcat.elev{color:var(--r7)} .dxcat.gr1{color:var(--a7)} .dxcat.norm{color:var(--g7)} .dxcat.indet{color:var(--s5)}
+.dxtitle{font-size:22px;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.2;text-wrap:balance}
+.dxsub{font-size:15px;color:var(--s6);margin-top:6px;line-height:1.5;max-width:62ch}
+.paichip{display:inline-flex;align-items:center;gap:7px;margin-top:12px;padding:5px 12px;border-radius:999px;font-size:13px;font-weight:600}
+.paichip.elev{background:var(--r2);color:var(--r8)} .paichip.norm{background:var(--g2);color:var(--g8)}
+.paichip.gr1{background:var(--a2);color:var(--a8)} .paichip.indet{background:var(--s2);color:var(--s6)}
+.pdot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.pdot.elev{background:var(--r7)} .pdot.norm{background:var(--g7)} .pdot.gr1{background:var(--a7)} .pdot.indet{background:var(--s4)}
+.rbody{padding:14px 18px 18px}
 
-.dxcat{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:3px}
-.dxcat.elev{color:var(--r7)}
-.dxcat.gr1{color:var(--a7)}
-.dxcat.norm{color:var(--g7)}
-.dxcat.indet{color:var(--s5)}
-
-.dxtitle{font-size:15px;font-weight:600;color:var(--s9);letter-spacing:-.01em;line-height:1.3}
-.dxsub{font-size:12px;color:var(--s5);margin-top:4px;line-height:1.4}
-.paichip{
-  display:inline-flex;align-items:center;gap:5px;
-  margin-top:9px;padding:3px 9px;border-radius:20px;
-  font-size:11px;font-weight:600;
-}
-.paichip.elev{background:var(--r2);color:var(--r8)}
-.paichip.norm{background:var(--g2);color:var(--g8)}
-.paichip.gr1{background:var(--a2);color:var(--a8)}
-.paichip.indet{background:var(--s2);color:var(--s6)}
-.pdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
-.pdot.elev{background:var(--r7)}
-.pdot.norm{background:var(--g7)}
-.pdot.gr1{background:var(--a7)}
-.pdot.indet{background:var(--s4)}
-
-/* Cuerpo resultado */
-.rbody{padding:11px 15px}
-
-/* Stale bar */
-.stale-bar{
-  display:none;align-items:center;gap:7px;
-  padding:7px 10px;margin-bottom:9px;
-  background:var(--a05);border:1px solid var(--a2);
-  border-radius:var(--rr);font-size:12px;color:var(--a8);
-}
+.stale-bar{display:none;align-items:center;gap:8px;padding:8px 12px;margin-bottom:12px;background:var(--a05);border:1px solid var(--a2);border-radius:var(--rr);font-size:14px;color:var(--a8)}
 .stale-bar.show{display:flex}
-.stale-dot{width:6px;height:6px;border-radius:50%;background:var(--a6);flex-shrink:0;animation:blink 1.4s ease-in-out infinite}
+.stale-dot{width:7px;height:7px;border-radius:50%;background:var(--a6);flex-shrink:0;animation:blink 1.4s ease-in-out infinite}
 @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
-.stale-recalc{
-  margin-left:auto;font-size:11px;font-weight:600;color:var(--a8);
-  background:none;border:1px solid var(--a6);border-radius:6px;
-  padding:2px 8px;cursor:pointer;font-family:var(--ff);
-}
-.stale-recalc:hover{background:var(--a05)}
+.stale-recalc{margin-left:auto;min-height:32px;font-size:13px;font-weight:600;color:var(--a8);background:none;border:1px solid var(--a6);border-radius:8px;padding:0 10px;cursor:pointer}
+.stale-recalc:hover{background:var(--a2)}
 
-/* Avisos en resultado */
-.aviso{padding:7px 10px;margin-bottom:7px;border-radius:var(--rr);font-size:11px;line-height:1.5}
+.aviso{padding:10px 12px;margin-bottom:8px;border-radius:var(--rr);font-size:14px;line-height:1.5}
 .aviso.esc{background:var(--p05);border:1px solid var(--p2);color:var(--p8)}
 .aviso.warn{background:var(--a05);border:1px solid var(--a2);color:var(--a8)}
 .aviso.info{background:var(--s05);border:1px solid var(--s2);color:var(--s6)}
 .aviso strong{font-weight:600}
 
-/* E/A row */
-.ea-row{
-  display:flex;align-items:center;gap:8px;
-  padding:7px 10px;margin-bottom:9px;
-  background:var(--s05);border:1px solid var(--s1);border-radius:var(--rr);
-}
-.ea-row .lbl{font-size:11px;color:var(--s4);font-weight:500}
-.ea-row .val{font-family:var(--fm);font-size:13px;font-weight:500;color:var(--s8)}
-.ea-row .arr{color:var(--s3);font-size:11px;margin:0 2px}
-.ea-row .conc{font-size:11px;font-weight:600;margin-left:auto;text-align:right}
-.ea-row .conc.elev{color:var(--r7)}
-.ea-row .conc.gr1{color:var(--a7)}
-.ea-row .conc.norm{color:var(--g7)}
+.ea-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 12px;margin-bottom:12px;background:var(--s05);border:1px solid var(--s1);border-radius:var(--rr)}
+.ea-row .lbl{font-size:13px;color:var(--s5);font-weight:600}
+.ea-row .val{font-family:var(--fm);font-size:16px;font-weight:500;color:var(--ink)}
+.ea-row .arr{color:var(--s4);font-size:13px}
+.ea-row .conc{font-size:13px;font-weight:600;margin-left:auto;text-align:right}
+.ea-row .conc.elev{color:var(--r7)} .ea-row .conc.gr1{color:var(--a7)} .ea-row .conc.norm{color:var(--g7)}
 
-/* Parámetros */
-.plbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--s4);margin-bottom:5px}
+.plbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--s5);margin-bottom:6px}
 .pgrid .plbl,.pgrid .supl-header{grid-column:1/-1}
-.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:4px;margin-bottom:10px}
-.param{display:flex;align-items:center;gap:6px;padding:5px 8px;border-radius:var(--rr);font-size:12px;border-left:2px solid transparent}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px;margin-bottom:12px}
+.param{display:flex;align-items:center;gap:8px;padding:7px 10px;border-radius:8px;font-size:14px;border-left:3px solid transparent;min-width:0}
 .param.abn{background:var(--r05);border-left-color:var(--r6)}
 .param.ok{background:var(--g05);border-left-color:var(--g6)}
-.param.nd{background:var(--s05);border-left-color:var(--s2)}
-.param .pn{color:var(--s5);flex:1;font-size:11px}
-.param .pv{font-family:var(--fm);font-weight:500;color:var(--s8);font-size:12px}
-.param .pr{font-size:10px;color:var(--s4);margin-left:2px}
-.pico{width:13px;height:13px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center}
-.pico.abn{background:var(--r6)}
-.pico.ok{background:var(--g6)}
-.pico.nd{background:var(--s3)}
-.pico svg{width:7px;height:7px;stroke:#fff;stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.param.nd{background:var(--s05);border-left-color:var(--s3)}
+.param .pn{color:var(--s7);flex:1;font-size:13px;min-width:0}
+.param .pv{font-family:var(--fm);font-weight:500;color:var(--ink);font-size:13px}
+.param .pr{font-size:12px;color:var(--s5);margin-left:2px}
+.pico{width:16px;height:16px;border-radius:50%;flex-shrink:0;display:grid;place-items:center}
+.pico.abn{background:var(--r6)} .pico.ok{background:var(--g6)} .pico.nd{background:var(--s3)}
+.pico svg{width:9px;height:9px;stroke:var(--on);stroke-width:2.5;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.supl-header{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--s5);margin:10px 0 6px;padding-top:10px;border-top:1px dashed var(--s2)}
 
-/* Suplementarios en resultado */
-.supl-header{
-  font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;
-  color:var(--s4);margin:8px 0 5px;padding-top:8px;border-top:1px dashed var(--s2);
-}
+/* Camino en el algoritmo */
+.cam{margin-top:6px;padding-top:12px;border-top:1px dashed var(--s2)}
+.cam-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--s5);margin-bottom:8px}
+.cam-step{border:1px solid var(--s2);border-radius:var(--rr);padding:10px 12px;background:var(--surface)}
+.cam-lbl{font-size:13px;font-weight:600;color:var(--s7);margin-bottom:8px}
+.cam-pills{display:flex;flex-wrap:wrap;gap:6px}
+.cam-pill{font-size:13px;padding:3px 10px;border-radius:999px;border:1px solid var(--s2);background:var(--s05);color:var(--s6);white-space:nowrap}
+.cam-pill.abn{background:var(--r05);border-color:var(--r2);color:var(--r8)}
+.cam-pill.ok{background:var(--g05);border-color:var(--g2);color:var(--g8)}
+.cam-pill.nd{border-style:dashed;color:var(--s5)}
+.cam-note{font-size:13px;color:var(--s6);margin-top:8px}
+.cam-arrow{text-align:center;color:var(--s4);font-size:14px;line-height:1;margin:4px 0}
+.cam-opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px}
+.cam-opt{font-size:13px;line-height:1.35;padding:8px 10px;border-radius:8px;border:1px solid var(--s2);background:var(--s05);color:var(--s5)}
+.cam-opt b{display:block;font-weight:600;color:var(--s6)}
+.cam-opt.on{border-width:2px;padding:7px 9px;color:var(--s8)}
+.cam-opt.on b{color:inherit}
+.cam-opt.on.ok{background:var(--g05);border-color:var(--g6);color:var(--g8)}
+.cam-opt.on.abn{background:var(--r05);border-color:var(--r6);color:var(--r8)}
+.cam-opt.on.gray{background:var(--a05);border-color:var(--a6);color:var(--a8)}
+.cam:not(.estatico) .cam-opt:not(.on){opacity:.55}
 
 /* ══════════════════════════════════════════════
-   MODAL ALGORITMO
+   MODALES
 ══════════════════════════════════════════════ */
-.modal-overlay{
-  display:none;position:fixed;inset:0;
-  background:rgba(15,23,42,.55);backdrop-filter:blur(2px);
-  z-index:100;align-items:center;justify-content:center;padding:16px;
-}
+.modal-overlay{display:none;position:fixed;inset:0;background:var(--veil);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);z-index:100;align-items:center;justify-content:center;padding:16px}
 .modal-overlay.show{display:flex}
-.modal{
-  background:#fff;border-radius:var(--rxl);
-  width:100%;max-width:580px;max-height:85vh;
-  overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.2);
-}
-.modal-head{
-  position:sticky;top:0;background:#fff;
-  display:flex;align-items:center;justify-content:space-between;
-  padding:14px 18px;border-bottom:1px solid var(--s1);
-}
-.modal-head h2{font-size:14px;font-weight:600;color:var(--s9)}
-.modal-close{
-  width:28px;height:28px;border-radius:50%;background:var(--s1);
-  border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;
-  font-size:16px;color:var(--s5);transition:background .1s;
-}
+.modal{background:var(--surface);color:var(--s8);border-radius:var(--rxl);width:100%;max-width:620px;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-pop);border:1px solid var(--s2)}
+.modal-head{position:sticky;top:0;z-index:1;background:var(--surface);display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--s1)}
+.modal-head h2{font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.01em}
+.modal-close{width:36px;height:36px;border-radius:50%;background:var(--s1);border:none;cursor:pointer;display:grid;place-items:center;font-size:20px;line-height:1;color:var(--s6)}
 .modal-close:hover{background:var(--s2)}
-.modal-body{padding:16px 18px}
-.modal-section{margin-bottom:16px}
-.modal-section h3{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--b6);margin-bottom:8px}
-.modal-section p,.modal-section li{font-size:12px;color:var(--s6);line-height:1.6}
-.modal-section ul{padding-left:16px}
-.modal-section li{margin-bottom:3px}
-.modal-section .step{
-  display:flex;gap:8px;margin-bottom:6px;
-  font-size:12px;color:var(--s6);
-}
-.modal-section .step-n{
-  min-width:20px;height:20px;border-radius:50%;
-  background:var(--b6);color:#fff;font-size:10px;font-weight:600;
-  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;
-}
-.tag{
-  display:inline-block;padding:1px 6px;border-radius:4px;
-  font-size:10px;font-weight:600;margin-right:3px;
-}
-.tag.blue{background:var(--b1);color:var(--b7)}
-.tag.green{background:var(--g2);color:var(--g8)}
-.tag.red{background:var(--r2);color:var(--r8)}
-.tag.gray{background:var(--s2);color:var(--s7)}
+.modal-body{padding:18px 20px}
+.modal-section{margin-bottom:20px}
+.modal-section h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--b6);margin-bottom:10px}
+.modal-section p,.modal-section li{font-size:14px;color:var(--s6);line-height:1.6}
+.modal-section ul{padding-left:18px}
+.modal-section li{margin-bottom:4px}
+.modal-section .step{display:flex;gap:10px;margin-bottom:8px;font-size:14px;color:var(--s6);line-height:1.55}
+.modal-section .step-n{min-width:24px;height:24px;padding:0 4px;border-radius:999px;background:var(--ink);color:var(--bg);font:600 11px/1 var(--fm);display:grid;place-items:center;flex-shrink:0;margin-top:1px}
+.modal-section a{color:var(--b6)}
+.tag{display:inline-block;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;margin:1px 3px 1px 0;font-family:var(--fm)}
+.tag.blue{background:var(--b1);color:var(--b7)} .tag.green{background:var(--g2);color:var(--g8)}
+.tag.red{background:var(--r2);color:var(--r8)} .tag.gray{background:var(--s2);color:var(--s7)}
+.rg-intro{font-size:14px;color:var(--s6);line-height:1.5;margin-bottom:12px}
+.rg-item{padding:10px 12px;margin-bottom:8px;border-radius:var(--rr);background:var(--a05);border:1px solid var(--a2);font-size:14px;color:var(--a8);line-height:1.5}
+.rg-item strong{font-weight:600}
+.rg-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.rg-btn{flex:1 1 130px;min-height:44px;padding:10px 12px;border-radius:var(--rr);border:1px solid var(--s2);background:var(--surface);color:var(--s7);font-size:14px;font-weight:600;cursor:pointer}
+.rg-btn:hover{border-color:var(--b5);color:var(--b6)}
+.rg-btn.pri{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.rg-btn.pri:hover{opacity:.9;color:var(--bg)}
 
 /* ══════════════════════════════════════════════
-   REFERENCIA + FOOTER
+   H2FPEF
 ══════════════════════════════════════════════ */
-.ref-wrap{padding:8px 22px 0}
-.ref-btn{
-  display:flex;align-items:center;gap:6px;width:100%;
-  padding:8px 11px;background:#fff;
-  border:1px solid var(--s2);border-radius:var(--rr);
-  font-family:var(--ff);font-size:11px;font-weight:500;
-  color:var(--s5);cursor:pointer;text-align:left;transition:all .1s;
-}
-.ref-btn:hover{border-color:var(--b5);color:var(--b6)}
-.ref-btn svg{width:11px;height:11px;stroke:currentColor;stroke-width:2;fill:none;flex-shrink:0}
-.ref-body{
-  display:none;margin-top:2px;padding:9px 11px;
-  background:#fff;border:1px solid var(--s2);border-radius:var(--rr);
-  font-size:11px;color:var(--s6);line-height:1.6;
-}
-.ref-body.open{display:block}
-.ref-body a{color:var(--b6);text-decoration:none}
-.ref-body a:hover{text-decoration:underline}
-.ref-body a:visited{color:var(--b6)}
-
-.footer{padding:16px 22px 0;margin-top:14px;border-top:1px solid var(--s1)}
-.footer-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px}
-.footer-links{display:flex;gap:14px}
-.flink{
-  display:flex;align-items:center;gap:5px;
-  font-size:12px;font-weight:500;color:var(--s4);
-  cursor:pointer;text-decoration:none;transition:color .1s;
-}
-.flink:hover{color:var(--b6)}
-.flink svg{width:13px;height:13px;fill:currentColor;flex-shrink:0}
-.fver{font-size:11px;color:var(--s3);font-family:var(--fm)}
-.footer-legal{font-size:11px;color:var(--s4);line-height:1.6}
-.footer-legal a{color:var(--s5);text-decoration:underline;cursor:pointer}
-.footer-legal a:hover{color:var(--b6)}
-.footer-disclaimer{
-  margin-top:6px;padding:8px 10px;
-  background:var(--a05);border:1px solid var(--a2);border-radius:var(--rr);
-  font-size:10px;color:var(--a8);line-height:1.5;display:none;
-}
-.footer-disclaimer.open{display:block}
-
-/* ══════════════════════════════════════════════
-   LOGGING
-══════════════════════════════════════════════ */
-.log-badge{
-  display:inline-flex;align-items:center;gap:4px;
-  padding:2px 7px;border-radius:10px;font-size:10px;font-weight:500;
-  background:var(--g05);color:var(--g7);border:1px solid var(--g2);
-  margin-left:6px;vertical-align:middle;
-}
-
-/* ══════════════════════════════════════════════
-   RESPONSIVE
-══════════════════════════════════════════════ */
-@media(max-width:500px){
-  .ctx-row{grid-template-columns:1fr 1fr}
-  .fg{grid-template-columns:1fr}
-  .fg3{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .pgrid{grid-template-columns:1fr 1fr}
-  .esc-grid{grid-template-columns:1fr 1fr}
-  .ai-row{grid-template-columns:1fr}
-  .fb,.result-wrap,.ref-wrap{padding-left:12px;padding-right:12px}
-  .footer{padding-left:12px;padding-right:12px}
-  .header{padding:12px 14px}
-  .modal{max-height:95vh}
-}
-
-@media(max-width:360px){
-  .ctx-row{grid-template-columns:1fr 1fr}
-  .esc-grid{grid-template-columns:1fr}
-}
-
-/* ── H2FPEF Score ── */
-.h2w{padding:10px 22px 0}
-.h2trig{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:#fff;border:1px solid var(--s2);border-radius:var(--rl);cursor:pointer;font-family:var(--ff);text-align:left;transition:all .12s}
-.h2trig:hover{border-color:var(--b5);background:var(--s05)}
-.h2trig.open{border-radius:var(--rl) var(--rl) 0 0;border-bottom-color:var(--s1)}
-.h2ico{width:28px;height:28px;border-radius:var(--rr);background:var(--b05);display:flex;align-items:center;justify-content:center;flex-shrink:0}
-.h2ico svg{width:14px;height:14px;stroke:var(--b6);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.h2txt{flex:1}
-.h2title{font-size:13px;font-weight:600;color:var(--s9)}
-.h2sub{font-size:11px;color:var(--s4);margin-top:1px}
-.h2trig-right{display:flex;align-items:center;gap:7px;flex-shrink:0}
-.h2prechip{display:inline-flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;white-space:nowrap}
-.h2cdot{width:5px;height:5px;border-radius:50%;flex-shrink:0}
-.h2prechip.none{background:var(--s1);color:var(--s5)}
-.h2prechip.none .h2cdot{background:var(--s3)}
-.h2prechip.some{background:var(--a05);color:var(--a8);border:1px solid var(--a2)}
-.h2prechip.some .h2cdot{background:var(--a6)}
-.h2prechip.many{background:var(--r05);color:var(--r8);border:1px solid var(--r2)}
-.h2prechip.many .h2cdot{background:var(--r6)}
-.h2arr{width:14px;height:14px;stroke:var(--s4);stroke-width:2;fill:none;transition:transform .15s;flex-shrink:0}
+.h2w{padding:14px 22px 0}
+.h2trig{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:12px 16px;background:var(--surface);border:1px solid var(--s2);border-radius:var(--rl);cursor:pointer;text-align:left;box-shadow:var(--shadow);transition:border-color .12s}
+.h2trig:hover{border-color:var(--b5)}
+.h2trig.open{border-radius:var(--rl) var(--rl) 0 0;border-bottom-color:var(--s1);box-shadow:none}
+.h2ico{width:34px;height:34px;border-radius:10px;background:var(--b05);display:grid;place-items:center;flex-shrink:0}
+.h2ico svg{width:17px;height:17px;stroke:var(--b6);stroke-width:2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.h2txt{flex:1;min-width:0}
+.h2title{font-size:15px;font-weight:600;color:var(--ink)}
+.h2sub{font-size:13px;color:var(--s5);margin-top:1px}
+.h2trig-right{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.h2prechip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.h2cdot{width:6px;height:6px;border-radius:50%;flex-shrink:0}
+.h2prechip.none{background:var(--s1);color:var(--s5)} .h2prechip.none .h2cdot{background:var(--s3)}
+.h2prechip.some{background:var(--a05);color:var(--a8);border:1px solid var(--a2)} .h2prechip.some .h2cdot{background:var(--a6)}
+.h2prechip.many{background:var(--r05);color:var(--r8);border:1px solid var(--r2)} .h2prechip.many .h2cdot{background:var(--r6)}
+.h2arr{width:16px;height:16px;stroke:var(--s4);stroke-width:2;fill:none;transition:transform .15s;flex-shrink:0}
 .h2arr.open{transform:rotate(90deg)}
-.h2panel{background:#fff;border:1px solid var(--s2);border-top:none;border-radius:0 0 var(--rl) var(--rl);overflow:hidden;display:none}
+.h2panel{background:var(--surface);border:1px solid var(--s2);border-top:none;border-radius:0 0 var(--rl) var(--rl);overflow:hidden;display:none;box-shadow:var(--shadow)}
 .h2panel.open{display:block}
-.h2vars{padding:10px 13px;display:flex;flex-direction:column;gap:5px}
-.h2vr-lbl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--s4);margin-bottom:2px}
-.h2vr{display:flex;align-items:center;gap:9px;padding:7px 9px;border-radius:var(--rr);border:1px solid var(--s2);background:#fff;transition:background .12s,border-color .12s}
+.h2vars{padding:12px 16px;display:flex;flex-direction:column;gap:6px}
+.h2vr-lbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--s5);margin:4px 0 2px}
+.h2vr{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:var(--rr);border:1px solid var(--s2);background:var(--surface);transition:background .12s,border-color .12s}
 .h2vr.h2present{background:var(--a05);border-color:var(--a2)}
-/* Indicador visual de estado — ocupa el lugar del badge de puntos pero es solo color */
-.h2vstate{width:8px;height:8px;border-radius:50%;flex-shrink:0;transition:background .15s}
-.h2vstate.on{background:var(--a6)}
-.h2vstate.off{background:var(--s2)}
+.h2vstate{width:9px;height:9px;border-radius:50%;flex-shrink:0}
+.h2vstate.on{background:var(--a6)} .h2vstate.off{background:var(--s3)}
 .h2vi{flex:1;min-width:0}
-.h2vn{font-size:12px;font-weight:500;color:var(--s8)}
-.h2vd{font-size:11px;color:var(--s4);margin-top:1px}
-.h2tog{display:flex;border:1px solid var(--s2);border-radius:6px;overflow:hidden;flex-shrink:0}
-.h2tb{padding:4px 9px;font-size:11px;font-weight:500;color:var(--s5);background:none;border:none;cursor:pointer;font-family:var(--ff);transition:all .1s}
-.h2tb.on{background:var(--s8);color:#fff}
+.h2vn{font-size:14px;font-weight:500;color:var(--s8)}
+.h2vd{font-size:13px;color:var(--s5);margin-top:1px}
+.h2tog{display:flex;border:1px solid var(--s2);border-radius:8px;overflow:hidden;flex-shrink:0}
+.h2tb{min-width:48px;min-height:36px;padding:0 12px;font-size:13px;font-weight:500;color:var(--s6);background:none;border:none;cursor:pointer}
+.h2tb + .h2tb{border-left:1px solid var(--s2)}
+.h2tb.on{background:var(--ink);color:var(--bg)}
 .h2tb:not(.on):hover{background:var(--s1)}
-.h2score{padding:0 13px 13px}
-.h2slbl{font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:.07em;color:var(--s4);margin-bottom:5px}
-.h2strk{height:5px;border-radius:20px;background:var(--s1);margin-bottom:4px;overflow:hidden}
-.h2sfill{height:100%;border-radius:20px;transition:width .3s,background .3s;background:var(--g6);width:5%}
-.h2szones{display:flex;font-size:10px;color:var(--s4);margin-bottom:9px}
+.h2score{padding:4px 16px 16px}
+.h2slbl{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--s5);margin-bottom:6px}
+.h2strk{height:7px;border-radius:999px;background:var(--s1);margin-bottom:5px;overflow:hidden}
+.h2sfill{height:100%;border-radius:999px;transition:width .3s,background .3s;background:var(--g6);width:5%}
+.h2szones{display:flex;font-size:12px;color:var(--s5);margin-bottom:10px}
 .h2sz{flex:1}
 .h2sz:last-child{text-align:right}
-.h2sbox{padding:10px 11px;border-radius:var(--rr);display:flex;align-items:flex-start;gap:11px}
+.h2sbox{padding:12px 14px;border-radius:var(--rr);display:flex;align-items:flex-start;gap:14px}
 .h2sbox.low{background:var(--g05);border:1px solid var(--g2)}
 .h2sbox.mid{background:var(--a05);border:1px solid var(--a2)}
 .h2sbox.high{background:var(--r05);border:1px solid var(--r2)}
-.h2sn{font-size:30px;font-weight:600;letter-spacing:-.02em;line-height:1;flex-shrink:0}
-.h2sn.low{color:var(--g8)}
-.h2sn.mid{color:var(--a8)}
-.h2sn.high{color:var(--r8)}
-.h2sd{font-size:10px;color:var(--s4)}
-.h2sp{font-size:12px;font-weight:600;margin-bottom:3px}
-.h2sp.low{color:var(--g8)}
-.h2sp.mid{color:var(--a8)}
-.h2sp.high{color:var(--r8)}
-.h2si{font-size:11px;color:var(--s5);line-height:1.5}
-.h2ase{margin:0 13px 10px;padding:9px 10px;border-radius:var(--rr);border:1px solid var(--s2);background:var(--s05);font-size:11px;color:var(--s5);line-height:1.55;display:none}
+.h2sn{font:600 36px/1 var(--fm);letter-spacing:-.02em;flex-shrink:0}
+.h2sn.low{color:var(--g8)} .h2sn.mid{color:var(--a8)} .h2sn.high{color:var(--r8)}
+.h2sd{font-size:12px;color:var(--s5)}
+.h2sp{font-size:14px;font-weight:600;margin-bottom:4px}
+.h2sp.low{color:var(--g8)} .h2sp.mid{color:var(--a8)} .h2sp.high{color:var(--r8)}
+.h2si{font-size:13px;color:var(--s6);line-height:1.5}
+.h2ase{margin:0 16px 12px;padding:10px 12px;border-radius:var(--rr);border:1px solid var(--s2);background:var(--s05);font-size:13px;color:var(--s6);line-height:1.55;display:none}
 .h2ase.show{display:block}
-.h2ase strong{color:var(--s8);font-weight:600;display:block;margin-bottom:3px}
-.hbadge{display:inline-flex;align-items:center;padding:1px 6px;border-radius:4px;font-size:10px;font-weight:600;vertical-align:middle}
-.hbadge.e{background:var(--r2);color:var(--r8)}
-.hbadge.n{background:var(--g2);color:var(--g8)}
-.hbadge.i{background:var(--s2);color:var(--s6)}
-.h2ref{padding:8px 13px;border-top:1px solid var(--s1);font-size:10px;color:var(--s4);line-height:1.6}
+.h2ase strong{color:var(--s8);font-weight:600;display:block;margin-bottom:4px}
+.hbadge{display:inline-flex;align-items:center;padding:1px 7px;border-radius:6px;font-size:12px;font-weight:600;vertical-align:middle}
+.hbadge.e{background:var(--r2);color:var(--r8)} .hbadge.n{background:var(--g2);color:var(--g8)} .hbadge.i{background:var(--s2);color:var(--s6)}
+.h2ref{padding:10px 16px;border-top:1px solid var(--s1);font-size:12px;color:var(--s5);line-height:1.6}
 .h2ref a{color:var(--b6);text-decoration:none}
-.h2ref a:visited{color:var(--b6)}
 .h2ref a:hover{text-decoration:underline}
-.h2ref em{font-style:italic}
-@media(max-width:500px){.h2w{padding-left:12px;padding-right:12px}}
 
-@media(max-width:500px){
-  .h2w{padding-left:12px;padding-right:12px}
+/* ══════════════════════════════════════════════
+   FOOTER
+══════════════════════════════════════════════ */
+.footer{padding:20px 22px 0;margin-top:22px;border-top:1px solid var(--s2)}
+.footer-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.flink{display:inline-flex;align-items:center;gap:6px;min-height:32px;font-size:13px;font-weight:500;color:var(--s5);text-decoration:none}
+.flink:hover{color:var(--b6)}
+.flink svg{width:14px;height:14px;fill:currentColor;flex-shrink:0}
+.fver{font-size:12px;color:var(--s4);font-family:var(--fm)}
+.footer-legal{font-size:12px;color:var(--s5);line-height:1.6}
+.footer-legal a{color:var(--s6);text-decoration:underline;cursor:pointer}
+.footer-legal a:hover{color:var(--b6)}
+.footer-disclaimer{margin-top:8px;padding:10px 12px;background:var(--a05);border:1px solid var(--a2);border-radius:var(--rr);font-size:12px;color:var(--a8);line-height:1.55;display:none}
+.footer-disclaimer.open{display:block}
+.log-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 7px;border-radius:10px;font-size:11px;font-weight:500;background:var(--g05);color:var(--g7);border:1px solid var(--g2);margin-left:6px;vertical-align:middle}
+
+/* ══════════════════════════════════════════════
+   TELÉFONO
+══════════════════════════════════════════════ */
+@media (max-width:560px){
+  .header{padding:10px 16px;gap:10px}
+  .hbtn span.hbtn-t{display:none}
+  .hbtn{padding:0 10px}
+  .fb,.result-wrap,.h2w{padding-left:16px;padding-right:16px}
+  .footer{padding-left:16px;padding-right:16px}
+  .ctx-row{grid-template-columns:1fr 1fr}
+  .ctx-row > div:last-child{grid-column:1/-1}
+  .ctx-row .chips{flex-wrap:nowrap}
+  .ctx-row .chip{flex:1;padding:0 8px}
+  .aio{flex:1}
+  .fg3{grid-template-columns:1fr 1fr}
+  .fg3 > .f:last-child{grid-column:1/-1}
+  .pgrid{grid-template-columns:1fr}
+  .esc-grid{grid-template-columns:1fr 1fr}
+  .ai-row{grid-template-columns:1fr}
+  .fr input{font-size:16px}
+  .dxtitle{font-size:20px}
+  .gbadge{width:44px;height:44px;font-size:19px}
+  .modal{max-height:94vh}
+  .modal-overlay{align-items:flex-end;padding:0}
+  .modal-overlay .modal{border-radius:var(--rxl) var(--rxl) 0 0;padding-bottom:env(safe-area-inset-bottom,0px)}
 }
+@media (max-width:360px){ .esc-grid{grid-template-columns:1fr} .fg{grid-template-columns:1fr} }
+
+@media print{
+  .header-actions,.calc-btn,.h2trig,.footer-links,.preview-banner,.stale-bar{display:none!important}
+  body{background:#fff}
+  .card,.rc{box-shadow:none}
+}
+.rbody > .plbl{display:none}
 
 </style>
 </head>
 <body>
+<a class="vh" href="#formArea">Saltar al formulario</a>
 
 <!-- ══════════════════════ HEADER ══════════════════════ -->
-<div class="header">
+<header class="header">
   <div class="hico">
     <svg viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M3.22 12H9.5l1.5-1.5 2 4.5 2-7 1.5 3.5h5.27"/></svg>
   </div>
@@ -553,17 +474,18 @@ body{
     <p>ASE 2025</p>
   </div>
   <div class="header-actions">
-    <button class="hbtn hbtn-reset" onclick="resetForm()" title="Limpiar formulario">
+    <button type="button" class="hbtn hbtn-reset" onclick="resetForm()" aria-label="Limpiar formulario">
       <svg viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
-      Limpiar
+      <span class="hbtn-t">Limpiar</span>
     </button>
-    <button class="hbtn" onclick="showModal()" title="Ver algoritmo">
+    <button type="button" class="hbtn" onclick="showModal()" aria-label="Ver el algoritmo ASE 2025" aria-haspopup="dialog">
       <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-      Algoritmo
+      <span class="hbtn-t">Algoritmo</span>
     </button>
   </div>
-</div>
+</header>
 
+<main class="app">
 <!-- ══════════════════════ FORMULARIO ══════════════════════ -->
 <div class="fb" id="formArea">
 
@@ -576,32 +498,32 @@ body{
     <div class="cb">
       <div class="ctx-row">
         <div>
-          <div class="clbl">Ritmo</div>
-          <div class="chips" id="chips-ritmo">
-            <span class="chip on" data-group="ritmo" data-val="rs" onclick="setChip(this)">Sinusal</span>
-            <span class="chip" data-group="ritmo" data-val="fa" onclick="setChip(this)">FA</span>
+          <div class="clbl" id="lbl-ritmo">Ritmo</div>
+          <div class="chips" id="chips-ritmo" role="group" aria-labelledby="lbl-ritmo">
+            <button type="button" class="chip on" data-group="ritmo" data-val="rs" onclick="setChip(this)">Sinusal</button>
+            <button type="button" class="chip" data-group="ritmo" data-val="fa" onclick="setChip(this)">FA</button>
           </div>
         </div>
         <div>
-          <div class="clbl">FEVI</div>
-          <div class="chips" id="chips-fevi">
-            <span class="chip on" data-group="fevi" data-val="norm" onclick="setChip(this)">≥50%</span>
-            <span class="chip" data-group="fevi" data-val="red" onclick="setChip(this)">&lt;50%</span>
+          <div class="clbl" id="lbl-fevi">FEVI</div>
+          <div class="chips" id="chips-fevi" role="group" aria-labelledby="lbl-fevi">
+            <button type="button" class="chip on" data-group="fevi" data-val="norm" onclick="setChip(this)">≥50%</button>
+            <button type="button" class="chip" data-group="fevi" data-val="red" onclick="setChip(this)">&lt;50%</button>
           </div>
         </div>
         <div>
-          <div class="clbl">Edad</div>
-          <div class="chips" id="chips-edad" style="flex-direction:column;gap:4px">
-            <span class="chip" data-group="edad" data-val="1" onclick="setChip(this)" style="text-align:center">20–39 a</span>
-            <span class="chip on" data-group="edad" data-val="2" onclick="setChip(this)" style="text-align:center">40–65 a</span>
-            <span class="chip" data-group="edad" data-val="3" onclick="setChip(this)" style="text-align:center">&gt;65 a</span>
+          <div class="clbl" id="lbl-edad">Edad</div>
+          <div class="chips" id="chips-edad" role="group" aria-labelledby="lbl-edad">
+            <button type="button" class="chip" data-group="edad" data-val="1" onclick="setChip(this)">20–39 a</button>
+            <button type="button" class="chip" data-group="edad" data-val="2" onclick="setChip(this)">40–65 a</button>
+            <button type="button" class="chip" data-group="edad" data-val="3" onclick="setChip(this)">&gt;65 a</button>
           </div>
         </div>
       </div>
     </div>
     <!-- Escenarios colapsados -->
     <div class="esc-wrap">
-      <button class="esc-btn" id="escBtn" onclick="toggleEsc()">
+      <button type="button" class="esc-btn" id="escBtn" onclick="toggleEsc()" aria-expanded="false" aria-controls="escPanel">
         <svg class="arr" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
         Escenario especial
         <span class="esc-badge" id="escBadge" style="display:none">
@@ -610,18 +532,19 @@ body{
       </button>
       <div class="esc-panel" id="escPanel">
         <div class="esc-grid">
-          <div class="esc-opt on" onclick="setEsc(this,'','')"><span class="esc-dot"></span>Ninguno</div>
-          <div class="esc-opt" onclick="setEsc(this,'mac','MAC mod/sev → E/A &lt;0.8 normal; &gt;1.8 elevada; 0.8–1.8 usar IVRT (≥80 ms normal, &lt;80 ms elevada). E/e′ no confiable.')"><span class="esc-dot"></span>MAC mod/sev</div>
-          <div class="esc-opt" onclick="setEsc(this,'mr','IM significativa → E/e′ útil solo en FEVI reducida. Usar Ar-A e IVRT/TE-e′. LARS no confiable.')"><span class="esc-dot"></span>IM significativa</div>
-          <div class="esc-opt" onclick="setEsc(this,'ms','EM significativa → usar IVRT, TE-e′ y velocidad A mitral. E/A se distorsiona.')"><span class="esc-dot"></span>EM significativa</div>
-          <div class="esc-opt" onclick="setEsc(this,'ph','HP no cardiaca (Fig. 6) → E/A ≤0.8 con E ≤50 cm/s: PAI normal; E/A ≥2 con e′ reducida: PAI elevada; intermedios: LARS (≤18% elevada) o E/e′ lateral (&lt;8 normal, &gt;13 elevada). IT/PSAP no valora PAI.')"><span class="esc-dot"></span>HP no cardiaca</div>
-          <div class="esc-opt" onclick="setEsc(this,'hcm','MCH → valorar en conjunto: E/e′ promedio &gt;14, Ar-A ≥30 ms, IT &gt;2.8 m/s y LAVi &gt;34 ml/m².')"><span class="esc-dot"></span>MCH</div>
-          <div class="esc-opt" onclick="setEsc(this,'bcri','BCRI / estimulación VD / CRT → e′ septal y E/e′ septal o promedio poco confiables; E/e′ lateral puede seguir siendo válido. Menor precisión global de las velocidades anulares.')"><span class="esc-dot"></span>BCRI / CRT</div>
-          <div class="esc-opt" onclick="setEsc(this,'constric','Constricción pericárdica → e′ septal normal o aumentada (&gt;7 cm/s), anillo reverso, variación respiratoria del flujo mitral y reversión espiratoria en venas hepáticas.')"><span class="esc-dot"></span>Constricción</div>
-          <div class="esc-opt" onclick="setEsc(this,'htx','Trasplante cardíaco (Fig. 5) → E/e′ promedio &lt;7 normal, &gt;14 elevada; entre 7 y 14: E/SRIVR o, si no está disponible, IT (≤2.8 m/s normal).')"><span class="esc-dot"></span>Trasplante</div>
-          <div class="esc-opt" onclick="setEsc(this,'lvad','LVAD → E/A &gt;2, PAD &gt;10 mmHg, PSAP &gt;40 mmHg, E/e′ promedio &gt;14 (o septal ≥15), LAVi &gt;33 ml/m² y posición del septum interauricular.')"><span class="esc-dot"></span>LVAD</div>
+          <button type="button" class="esc-opt on" onclick="setEsc(this,'','')"><span class="esc-dot"></span>Ninguno</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'mac','MAC mod/sev → E/A &lt;0.8 normal; &gt;1.8 elevada; 0.8–1.8 usar IVRT (≥80 ms normal, &lt;80 ms elevada). E/e′ no confiable.')"><span class="esc-dot"></span>MAC mod/sev</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'mr','IM primaria severa (Tabla 7) → sugieren PAI elevada: IVRT &lt;60 ms, Ar-A ≥30 ms, IVRT/TE-e′ &lt;5.6 y, solo con FEVI reducida, E/e′ promedio &gt;14. LARS no es confiable.')"><span class="esc-dot"></span>IM primaria severa</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'ms','Estenosis mitral, cualquier grado (Tabla 7) → sugieren PAI elevada: IVRT &lt;60 ms, A mitral &gt;1.5 m/s e IVRT/TE-e′ &lt;4.2. El E/A se distorsiona.')"><span class="esc-dot"></span>Estenosis mitral</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'ph','HP no cardiaca (Fig. 6) → E/A ≤0.8 con E ≤50 cm/s: PAI normal; E/A ≥2 con e′ reducida: PAI elevada; intermedios: LARS (≤18% elevada) o E/e′ lateral (&lt;8 normal, &gt;13 elevada). IT/PSAP no valora PAI.')"><span class="esc-dot"></span>HP no cardiaca</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'hcm','MCH → valorar en conjunto: E/e′ promedio &gt;14, Ar-A ≥30 ms, IT &gt;2.8 m/s y LAVi &gt;34 ml/m².')"><span class="esc-dot"></span>MCH</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'bcri','BCRI / estimulación VD / CRT → e′ septal y E/e′ septal o promedio poco confiables; E/e′ lateral puede seguir siendo válido. Menor precisión global de las velocidades anulares.')"><span class="esc-dot"></span>BCRI / CRT</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'constric','Constricción pericárdica → e′ septal normal o aumentada (&gt;7 cm/s), anillo reverso, variación respiratoria del flujo mitral y reversión espiratoria en venas hepáticas.')"><span class="esc-dot"></span>Constricción</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'htx','Trasplante cardíaco (Fig. 5) → E/e′ promedio &lt;7 normal, &gt;14 elevada; entre 7 y 14: E/SRIVR (≤200 cm normal) o, si no está disponible, IT (≤2.8 m/s normal).')"><span class="esc-dot"></span>Trasplante</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'lvad','LVAD → E/A &gt;2, PAD &gt;10 mmHg, PSAP &gt;40 mmHg, E/e′ promedio &gt;14 (o septal ≥15), LAVi &gt;33 ml/m² y posición del septum interauricular.')"><span class="esc-dot"></span>LVAD</button>
+          <button type="button" class="esc-opt" onclick="setEsc(this,'mvr','Reparación o prótesis mitral, o TEER → la Figura 3 no se aplica. Los intervalos de tiempo y las presiones pulmonares pueden orientar sobre las presiones de llenado.')"><span class="esc-dot"></span>Cirugía mitral / TEER</button>
         </div>
-        <div class="esc-hint" id="escHint"></div>
+        <div class="esc-hint" id="escHint" aria-live="polite"></div>
       </div>
     </div>
   </div>
@@ -635,24 +558,24 @@ body{
     <div class="cb">
       <div class="fg" style="margin-bottom:7px">
         <div class="f">
-          <label>Onda E</label>
+          <label for="inp-E">Onda E</label>
           <div class="fr"><input id="inp-E" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">cm/s</span></div>
         </div>
         <div class="f">
-          <label>Onda A <span id="fa-hide-a" style="font-weight:400;opacity:.6">(no en FA)</span></label>
+          <label for="inp-A">Onda A <span id="fa-hide-a" style="font-weight:400;opacity:.6">(no en FA)</span></label>
           <div class="fr"><input id="inp-A" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">cm/s</span></div>
         </div>
       </div>
       <div class="fg">
         <div class="f">
-          <label>e′ septal</label>
-          <div class="fr"><input id="inp-eSep" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">cm/s</span></div>
-          <span class="fh" id="hint-eSep">Normal ≥6 cm/s (40–65 a)</span>
+          <label for="inp-eSep">e′ septal</label>
+          <div class="fr"><input id="inp-eSep" aria-describedby="hint-eSep" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">cm/s</span></div>
+          <span class="fh" id="hint-eSep">Elegí la edad para ver el corte</span>
         </div>
         <div class="f">
-          <label>e′ lateral</label>
-          <div class="fr"><input id="inp-eLat" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">cm/s</span></div>
-          <span class="fh" id="hint-eLat">Normal ≥8 cm/s (40–65 a)</span>
+          <label for="inp-eLat">e′ lateral</label>
+          <div class="fr"><input id="inp-eLat" aria-describedby="hint-eLat" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">cm/s</span></div>
+          <span class="fh" id="hint-eLat">Elegí la edad para ver el corte</span>
         </div>
       </div>
     </div>
@@ -669,51 +592,50 @@ body{
       <div class="ai-row">
         <div class="aitg-wrap">
           <div class="clbl">Medición AI</div>
-          <div class="aitg">
-            <button class="aio on" onclick="setAI(this,'vol')">LAVi</button>
-            <button class="aio" onclick="setAI(this,'area')">Área</button>
+          <div class="aitg" role="group" aria-label="Medición de la aurícula izquierda">
+            <button type="button" class="aio on" onclick="setAI(this,'vol')">LAVi</button>
+            <button type="button" class="aio" onclick="setAI(this,'area')">Área</button>
           </div>
-          <span style="font-size:10px;color:transparent;display:block;margin-top:1px">_</span>
-        </div>
+                  </div>
         <div class="f">
-          <label id="aiLbl">LAVi</label>
-          <div class="fr"><input id="inp-LAVi" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu" id="aiUnit">ml/m²</span></div>
+          <label id="aiLbl" for="inp-LAVi">LAVi</label>
+          <div class="fr"><input id="inp-LAVi" aria-describedby="aiHint" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu" id="aiUnit">ml/m²</span></div>
           <span class="fh" id="aiHint">Umbral &gt;34 ml/m²</span>
         </div>
       </div>
       <!-- TR / PSAP -->
       <div class="fg">
         <div class="f">
-          <label>Vel máx IT</label>
+          <label for="inp-TR">Vel máx IT</label>
           <div class="fr"><input id="inp-TR" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="onTRInput()"><span class="fu">m/s</span></div>
           <span class="fh">Umbral ≥2.8 m/s</span>
         </div>
         <div class="f">
-          <label>PSAP</label>
-          <div class="fr"><input id="inp-PSAP" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="onPsapManual()"><span class="fu">mmHg</span></div>
+          <label for="inp-PSAP">PSAP</label>
+          <div class="fr"><input id="inp-PSAP" aria-describedby="hint-PSAP" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="onPsapManual()"><span class="fu">mmHg</span></div>
           <span class="fh" id="hint-PSAP">Umbral ≥35 mmHg</span>
         </div>
       </div>
     </div>
     <!-- Parámetros adicionales -->
-    <button class="supl-btn" id="suplBtn" onclick="toggleSupl()">
+    <button type="button" class="supl-btn" id="suplBtn" onclick="toggleSupl()" aria-expanded="false" aria-controls="suplBody">
       <svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg>
       Parámetros adicionales — LARS (Strain AI) · S/D venas pulmonares · IVRT · DT
     </button>
     <div class="supl-body" id="suplBody">
       <div class="fg3">
         <div class="f">
-          <label>LARS (Strain AI)</label>
+          <label for="inp-LARS">LARS (Strain AI)</label>
           <div class="fr"><input id="inp-LARS" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">%</span></div>
           <span class="fh">≤18% → PAI elevada</span>
         </div>
         <div class="f">
-          <label>S/D venas pulmonares</label>
+          <label for="inp-SD">S/D venas pulmonares</label>
           <div class="fr"><input id="inp-SD" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">—</span></div>
           <span class="fh">≤0.67 → PAI elevada</span>
         </div>
         <div class="f">
-          <label>IVRT</label>
+          <label for="inp-IVRT">IVRT</label>
           <div class="fr"><input id="inp-IVRT" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">ms</span></div>
           <span class="fh">≤70 ms → PAI elevada</span>
         </div>
@@ -721,23 +643,23 @@ body{
       <div style="margin-top:9px" id="ms-field">
         <div class="clbl">Métodos suplementarios</div>
         <div class="chips">
-          <span class="chip on" data-group="metsup" data-val="ne" onclick="setChip(this)">No evaluados</span>
-          <span class="chip" data-group="metsup" data-val="neg" onclick="setChip(this)">Ninguno presente</span>
-          <span class="chip" data-group="metsup" data-val="pos" onclick="setChip(this)">≥1 presente</span>
+          <button type="button" class="chip on" data-group="metsup" data-val="ne" onclick="setChip(this)">No evaluados</button>
+          <button type="button" class="chip" data-group="metsup" data-val="neg" onclick="setChip(this)">Ninguno presente</button>
+          <button type="button" class="chip" data-group="metsup" data-val="pos" onclick="setChip(this)">≥1 presente</button>
         </div>
         <span class="fh" style="display:block;margin-top:3px">IP telediastólica ≥2 m/s · PAD pulmonar ≥16 mmHg · onda L ≥50 cm/s · Ar-A &gt;30 ms · caída de E/A ≥50% con Valsalva. Se usan solo si no hay S/D, LARS, LAVi ni IVRT confiables (Fig. 3).</span>
       </div>
       <div class="fg" style="margin-top:7px" id="fa-extra">
         <div class="f" id="dt-field">
-          <label>DT mitral <span style="font-weight:400;opacity:.6;font-size:9px">(FA)</span></label>
+          <label for="inp-DT">DT mitral <span style="font-weight:400;opacity:.6;font-size:9px">(FA)</span></label>
           <div class="fr"><input id="inp-DT" type="text" placeholder="—" inputmode="decimal" autocomplete="off" oninput="markStale()"><span class="fu">ms</span></div>
           <span class="fh">≤160 ms → PAI elevada (FA)</span>
         </div>
         <div>
           <div class="clbl">IMC &gt;30 kg/m² <span style="font-weight:400;opacity:.6;font-size:9px">(FA)</span></div>
           <div class="chips">
-            <span class="chip" data-group="imc" data-val="no" onclick="setChip(this)">No</span>
-            <span class="chip" data-group="imc" data-val="si" onclick="setChip(this)">Sí</span>
+            <button type="button" class="chip" data-group="imc" data-val="no" onclick="setChip(this)">No</button>
+            <button type="button" class="chip" data-group="imc" data-val="si" onclick="setChip(this)">Sí</button>
           </div>
           <span class="fh">Suplementario si hay 2 de 4 criterios</span>
         </div>
@@ -745,17 +667,19 @@ body{
     </div>
   </div>
 
+  <div class="calc-msg" id="calcMsg" role="alert"></div>
+  <div class="priv-note" id="privNote" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg><p><span id="privTxt"><strong>Cada cálculo se registra</strong> de forma anónima: valores, contexto y resultado, sin datos del paciente, para estadísticas y mejora de la herramienta.</span> <a href="#" onclick="verPrivacidad(event)">Más información</a></p></div>
   <!-- Botón calcular -->
-  <button class="calc-btn" onclick="calcular()">
+  <button type="button" class="calc-btn" onclick="calcular()">
     <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6M9 12h6M9 15h4"/></svg>
     Calcular función diastólica
   </button>
-  <p class="priv-note">Al calcular, los valores ingresados y el resultado se registran de forma anónima, sin datos del paciente, para estadísticas y mejora de la herramienta. <a href="#" onclick="verPrivacidad(event)">Más información</a></p>
+  
 
 </div>
 
 <!-- ══════════════════════ RESULTADO ══════════════════════ -->
-<div class="result-wrap" id="resultWrap" style="display:none">
+<section class="result-wrap" id="resultWrap" style="display:none" aria-labelledby="dxtitle" tabindex="-1">
   <div class="rc" id="rc">
     <div class="rh" id="rh">
       <div class="rtop">
@@ -772,7 +696,7 @@ body{
       <div class="stale-bar" id="staleBar">
         <span class="stale-dot"></span>
         Valores modificados — recalcule para actualizar
-        <button class="stale-recalc" onclick="calcular()">Recalcular</button>
+        <button type="button" class="stale-recalc" onclick="calcular()">Recalcular</button>
       </div>
       <div id="avisos"></div>
       <div class="ea-row" id="eaRow" style="display:none">
@@ -783,14 +707,15 @@ body{
       </div>
       <div class="plbl">Parámetros evaluados</div>
       <div class="pgrid" id="pgrid"></div>
+      <div id="camino"></div>
     </div>
   </div>
-</div>
+</section>
 
 <!-- H2FPEF Score -->
 <div class="h2w" id="h2wrap">
 
-  <button class="h2trig" id="h2trig" onclick="toggleH2()">
+  <button type="button" class="h2trig" id="h2trig" onclick="toggleH2()" aria-expanded="false" aria-controls="h2panel">
     <div class="h2ico">
       <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
     </div>
@@ -818,8 +743,8 @@ body{
           <div class="h2vd" id="h2vd-fa">Parox&iacute;stica o persistente &middot; 3 puntos</div>
         </div>
         <div class="h2tog">
-          <button class="h2tb" id="h2fa0" onclick="h2sv('fa',false,this)">No</button>
-          <button class="h2tb" id="h2fa1" onclick="h2sv('fa',true,this)">S&iacute;</button>
+          <button type="button" class="h2tb" id="h2fa0" onclick="h2sv('fa',false,this)">No</button>
+          <button type="button" class="h2tb" id="h2fa1" onclick="h2sv('fa',true,this)">S&iacute;</button>
         </div>
       </div>
       <!-- HTP auto -->
@@ -830,8 +755,8 @@ body{
           <div class="h2vd" id="h2vd-ph">PSAP &gt;35 mmHg &middot; 1 punto</div>
         </div>
         <div class="h2tog">
-          <button class="h2tb" id="h2ph0" onclick="h2sv('ph',false,this)">No</button>
-          <button class="h2tb" id="h2ph1" onclick="h2sv('ph',true,this)">S&iacute;</button>
+          <button type="button" class="h2tb" id="h2ph0" onclick="h2sv('ph',false,this)">No</button>
+          <button type="button" class="h2tb" id="h2ph1" onclick="h2sv('ph',true,this)">S&iacute;</button>
         </div>
       </div>
       <!-- E/e' auto -->
@@ -842,8 +767,8 @@ body{
           <div class="h2vd" id="h2vd-ee">1 punto</div>
         </div>
         <div class="h2tog">
-          <button class="h2tb" id="h2ee0" onclick="h2sv('ee',false,this)">No</button>
-          <button class="h2tb" id="h2ee1" onclick="h2sv('ee',true,this)">S&iacute;</button>
+          <button type="button" class="h2tb" id="h2ee0" onclick="h2sv('ee',false,this)">No</button>
+          <button type="button" class="h2tb" id="h2ee1" onclick="h2sv('ee',true,this)">S&iacute;</button>
         </div>
       </div>
       <div class="h2vr-lbl" style="margin-top:4px">Variables cl&iacute;nicas</div>
@@ -855,8 +780,8 @@ body{
           <div class="h2vd">IMC &gt;30 kg/m&sup2; &middot; 2 puntos</div>
         </div>
         <div class="h2tog">
-          <button class="h2tb on" onclick="h2sv('h',false,this)">No</button>
-          <button class="h2tb" onclick="h2sv('h',true,this)">S&iacute;</button>
+          <button type="button" class="h2tb on" onclick="h2sv('h',false,this)">No</button>
+          <button type="button" class="h2tb" onclick="h2sv('h',true,this)">S&iacute;</button>
         </div>
       </div>
       <!-- HTA -->
@@ -867,8 +792,8 @@ body{
           <div class="h2vd">&#x2265;2 antihipertensivos &middot; 1 punto</div>
         </div>
         <div class="h2tog">
-          <button class="h2tb on" onclick="h2sv('ht',false,this)">No</button>
-          <button class="h2tb" onclick="h2sv('ht',true,this)">S&iacute;</button>
+          <button type="button" class="h2tb on" onclick="h2sv('ht',false,this)">No</button>
+          <button type="button" class="h2tb" onclick="h2sv('ht',true,this)">S&iacute;</button>
         </div>
       </div>
       <!-- Edad -->
@@ -879,8 +804,8 @@ body{
           <div class="h2vd">1 punto</div>
         </div>
         <div class="h2tog">
-          <button class="h2tb on" onclick="h2sv('age',false,this)">No</button>
-          <button class="h2tb" onclick="h2sv('age',true,this)">S&iacute;</button>
+          <button type="button" class="h2tb on" onclick="h2sv('age',false,this)">No</button>
+          <button type="button" class="h2tb" onclick="h2sv('age',true,this)">S&iacute;</button>
         </div>
       </div>
     </div>
@@ -939,7 +864,7 @@ body{
         Tomas Young
       </a>
     </div>
-    <span class="fver" id="footerVersion">v2.1.3</span>
+    <span class="fver" id="footerVersion">v2.3.2</span>
   </div>
   <div class="footer-legal">
     © 2025 A. Tomás Young. Todos los derechos reservados ·
@@ -951,12 +876,14 @@ body{
   </div>
 </div>
 
+</main>
+
 <!-- ══════════════════════ MODAL ALGORITMO ══════════════════════ -->
 <div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
-  <div class="modal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalT">
     <div class="modal-head">
-      <h2>Algoritmo ASE 2025</h2>
-      <button class="modal-close" onclick="closeModal()">×</button>
+      <h2 id="modalT">Algoritmo ASE 2025</h2>
+      <button type="button" class="modal-close" onclick="closeModal()" aria-label="Cerrar">×</button>
     </div>
     <div class="modal-body">
 
@@ -975,16 +902,17 @@ body{
 
       <div class="modal-section">
         <h3>Figura 3 — Estimación de PAI (ritmo sinusal, cualquier FEVI)</h3>
+        <div id="caminoModal" style="margin-bottom:10px"></div>
         <div class="step"><span class="step-n">P1</span><div>e′ reducida (cortes de Tabla 6)</div></div>
         <div class="step"><span class="step-n">P2</span><div>E/e′: <span class="tag blue">prom ≥14</span> o, con un solo sitio, <span class="tag blue">sep ≥15</span> / <span class="tag blue">lat ≥13</span></div></div>
         <div class="step"><span class="step-n">P3</span><div>PSAP <span class="tag blue">≥35 mmHg</span> si se estimó la PAD; si no, IT <span class="tag blue">≥2.8 m/s</span></div></div>
         <p>3/3 → <span class="tag red">PAI elevada</span> · 0/3 → <span class="tag green">PAI normal</span></p>
-        <p style="margin-top:5px">Solo e′ reducida: E/A ≤0.8 → <span class="tag green">PAI normal</span> (Grado I) · E/A &gt;0.8 → suplementarios</p>
+        <p style="margin-top:5px">Solo e′ reducida: E/A ≤0.8 → <span class="tag green">PAI normal</span> (grado 1) · E/A &gt;0.8 → suplementarios</p>
         <p style="margin-top:5px">Solo IT/PSAP, solo E/e′, o 2 de 3 → suplementarios</p>
         <p style="margin-top:5px">Suplementarios: S/D ≤0.67 · LARS ≤18% · LAVi &gt;34 · o IVRT ≤70 ms. ≥1 positivo → <span class="tag red">elevada</span> · ninguno → <span class="tag green">normal</span> · sin datos → indeterminada</p>
-        <p style="margin-top:5px">Gradación: <span class="tag gray">Grado I</span> PAI normal + e′↓ + E/A ≤0.8 · <span class="tag red">Grado II</span> PAI↑ + E/A &lt;2 · <span class="tag red">Grado III</span> PAI↑ + E/A ≥2</p>
+        <p style="margin-top:5px">Gradación: <span class="tag gray">Grado 1</span> PAI normal + e′↓ + E/A ≤0.8 · <span class="tag red">Grado 2</span> PAI↑ + E/A &lt;2 · <span class="tag red">Grado 3</span> PAI↑ + E/A ≥2</p>
         <p style="margin-top:5px"><strong>Datos faltantes</strong> (según la guía): si falta un pilar y hay LARS, LARS lo sustituye (Tabla 4) · si no hay S/D, LARS, LAVi ni IVRT, se usan los métodos suplementarios (IP telediastólica ≥2 m/s, PAD pulmonar ≥16 mmHg, onda L ≥50 cm/s, Ar-A &gt;30 ms, caída de E/A ≥50% con Valsalva) · con FEVI ≥50%, S/D &gt;0.67 no descarta PAI elevada. Lo que la guía no resuelve no se asume: si el resultado depende del dato, se informa indeterminado (eco de esfuerzo si hay síntomas).</p>
-        <p style="margin-top:5px">No aplica a: MAC mod/sev, IM primaria severa, EM, FA, LVAD, HP no cardíaca, trasplante, constricción.</p>
+        <p style="margin-top:5px">Escenarios especiales: MAC mod/sev, trasplante (Fig. 5) e HP no cardíaca (Fig. 6) se calculan con sus criterios propios, sin grado. Con IM primaria severa, estenosis mitral de cualquier grado, reparación o prótesis mitral o TEER, constricción o LVAD no se aplica el algoritmo general: no se estima PAI ni grado. La FA usa la Figura 8, salvo que coincida con uno de estos escenarios: en ese caso tampoco se estima.</p>
       </div>
 
       <div class="modal-section">
@@ -996,10 +924,25 @@ body{
 
       <div class="modal-section">
         <h3>Fuente primaria</h3>
-        <p>Nagueh SF et al. <em>J Am Soc Echocardiogr</em>. 2025;38(7):537-569. Figuras 2, 3 y 8. Tabla 6.</p>
+        <p>Nagueh SF et al. <em>J Am Soc Echocardiogr</em>. 2025;38(7):537-569. Figuras 2 a 6 y 8. Tablas 4, 6 y 7.</p>
         <p style="margin-top:4px"><a href="https://doi.org/10.1016/j.echo.2025.03.011" target="_blank" rel="noopener" style="color:var(--b6)">DOI: 10.1016/j.echo.2025.03.011</a></p>
       </div>
 
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════ CHEQUEO DE VALORES ══════════════════════ -->
+<div class="modal-overlay" id="rangoOverlay" onclick="if(event.target===this)cerrarRango()">
+  <div class="modal" style="max-width:460px" role="dialog" aria-modal="true" aria-labelledby="rangoT">
+    <div class="modal-head">
+      <h2 id="rangoT">Revisá estos valores</h2>
+      <button type="button" class="modal-close" onclick="cerrarRango()" aria-label="Cerrar">×</button>
+    </div>
+    <div class="modal-body">
+      <p class="rg-intro">Están fuera de lo esperable. Suele ser una coma corrida o una unidad cambiada (m/s en vez de cm/s).</p>
+      <div id="rangoLista"></div>
+      <div class="rg-btns" id="rangoBtns"></div>
     </div>
   </div>
 </div>
@@ -1010,7 +953,7 @@ body{
 // ══════════════════════════════════════════════
 // VERSIÓN — fuente única de verdad
 // ══════════════════════════════════════════════
-const APP_VERSION = '2.2.0';
+const APP_VERSION = '2.3.2';
 
 // ══════════════════════════════════════════════
 // ANALYTICS — GA4 eventos custom
@@ -1030,7 +973,7 @@ window.addEventListener('load', function(){
 // Nagueh et al. JASE 2025;38:537-69 · Figuras 2, 3 y 8 · Tabla 6
 // v2.2.0 — revisado contra el PDF primario:
 //   · Fig.3 no depende de Fig.2: la PAI se estima siempre
-//   · Fig.3: 0/3 → normal · 3/3 → elevada · e′ sola + E/A ≤0.8 → normal (Grado I)
+//   · Fig.3: 0/3 → normal · 3/3 → elevada · e′ sola + E/A ≤0.8 → normal (grado 1)
 //     · resto (e′ sola con E/A >0.8, IT sola, E/e′ sola, 2/3) → suplementarios
 //   · Dato faltante (lo que indica la guía):
 //       – pilar ausente → LARS lo sustituye si está disponible (Tabla 4)
@@ -1042,6 +985,21 @@ window.addEventListener('load', function(){
 //   · Fig.8 (FA): 2/4 → suplementarios LARS <18%, S/D <1, IMC >30
 //     (≥2 de 3 → elevada · ninguno → normal · 1 solo o no disponibles → indeterminado)
 // ══════════════════════════════════════════════
+// Escenarios especiales (v2.3.0): MAC, trasplante e HP no cardíaca usan sus criterios propios (sin grado);
+// IM significativa, EM, constricción y LVAD quedan fuera del algoritmo general (no se estima PAI ni grado).
+const ESC_PROPIO   = ['mac','htx','ph'];
+const ESC_SIN_ALGO = ['mr','ms','constric','lvad','mvr'];
+const ESC_NOMBRE = {mac:'MAC moderada/severa',htx:'Trasplante cardíaco',ph:'HP no cardíaca',mr:'IM primaria severa',
+  ms:'Estenosis mitral',constric:'Constricción pericárdica',lvad:'LVAD',mvr:'Cirugía mitral o TEER'};
+const ESC_GUIA = {
+  mr:'Con IM primaria severa sugieren PAI elevada: IVRT <60 ms, Ar-A ≥30 ms, IVRT/TE-e′ <5.6 y, solo con FEVI reducida, E/e′ promedio >14. LARS no es confiable (Tabla 7).',
+  ms:'Con estenosis mitral sugieren PAI elevada: IVRT <60 ms, A mitral >1.5 m/s e IVRT/TE-e′ <4.2; el E/A se distorsiona (Tabla 7).',
+  mvr:'Tras reparación o prótesis mitral, o TEER, la Figura 3 no se aplica; los intervalos de tiempo y las presiones pulmonares pueden orientar.',
+  constric:'En la constricción: e′ septal normal o aumentada (>7 cm/s), anillo reverso, variación respiratoria del flujo mitral y reversión espiratoria en venas hepáticas.',
+  lvad:'En LVAD: E/A >2, PAD >10 mmHg, PSAP >40 mmHg, E/e′ promedio >14 (o septal ≥15), LAVi >33 ml/m² y posición del septum interauricular.'
+};
+const GR = {I:'1',II:'2',III:'3'};  // grados en números arábigos (solo para mostrar)
+
 function _num(x){ return x != null && !isNaN(x); }
 function _opc(x){ return x === null ? [true,false] : [x]; }
 function _unico(set){ return set.size === 1 ? [...set][0] : 'indeterminado'; }
@@ -1082,8 +1040,17 @@ function ase2025_motor(p) {
   const hasSD   = _num(p.SD);   const sdPos   = hasSD ? p.SD <= 0.67 : null;
   const hasIVRT = _num(p.IVRT); const ivrtPos = hasIVRT ? p.IVRT <= 70 : null;
 
+  // En FA, los escenarios fuera del algoritmo general tampoco usan la Fig. 8, y los criterios propios
+  // (Figs. 4, 5 y 6) son para ritmo sinusal: la guía no define la combinación, no se estima (v2.3.2)
+  if (p.ritmoFA && p.escenario && (ESC_PROPIO.includes(p.escenario) || ESC_SIN_ALGO.includes(p.escenario)))
+    return _algo_esc(p.escenario, {fa:true});
+
   if (p.ritmoFA) return _algo_FA({cr, hasE, E:p.E, eeSep, hasTR, TR:p.TR, hasPSAP, PSAP:p.PSAP, usaPSAP,
     hasDT:_num(p.DT), DT:p.DT, hasLARS, LARS:p.LARS, hasSD, SD:p.SD, imc30:p.imc30});
+
+  if (p.escenario && (ESC_PROPIO.includes(p.escenario) || ESC_SIN_ALGO.includes(p.escenario)))
+    return _algo_esc(p.escenario, {E:p.E, hasE, ea, eReduced, eeProm, eeLat, hasTR, TR:p.TR,
+      hasLARS, LARS:p.LARS, hasIVRT, IVRT:p.IVRT});
 
   // ── Figura 2: presencia de DD ──
   const f2_vals = [eePosF2, larsPos, ea != null ? (ea <= 0.8 || ea >= 2) : null, laviPos];
@@ -1111,19 +1078,38 @@ function ase2025_motor(p) {
   let usaMetSupl = false;
   if (supl === 'nd' && (p.metSupl === true || p.metSupl === false)) { supl = p.metSupl ? 'pos' : 'neg'; usaMetSupl = true; }
   const eaBaja = ea != null ? ea <= 0.8 : null;
-  const f3 = (a,b,c,eaLow) => {
+  const f3 = (a,b,c,eaLow,s) => {
     const n = (a?1:0)+(b?1:0)+(c?1:0);
     if (n === 3) return 'elevada';
     if (n === 0) return 'normal';
     if (n === 1 && a && eaLow) return 'normal';
-    return supl === 'pos' ? 'elevada' : supl === 'neg' ? 'normal' : 'indeterminado';
+    return s === 'pos' ? 'elevada' : s === 'neg' ? 'normal' : 'indeterminado';
+  };
+  const f3todos = s => {
+    const out = new Set();
+    for (const a of _opc(p1)) for (const b of _opc(p2)) for (const c of _opc(p3)) for (const e of _opc(eaBaja)) out.add(f3(a,b,c,e,s));
+    return _unico(out);
   };
   let lapStatus;
   if (p1 === null && p2 === null && p3 === null) lapStatus = 'sin_datos';
-  else {
-    const out = new Set();
-    for (const a of _opc(p1)) for (const b of _opc(p2)) for (const c of _opc(p3)) for (const e of _opc(eaBaja)) out.add(f3(a,b,c,e));
-    lapStatus = _unico(out);
+  else lapStatus = f3todos(supl);
+
+  // Zona gris (v2.3.0): el resultado lo definieron los parámetros adicionales
+  // (sin ellos la PAI quedaría indeterminada). Se informa cuál decidió y qué falta.
+  const decideSupl = (lapStatus === 'elevada' || lapStatus === 'normal') && f3todos('nd') === 'indeterminado';
+  let zonaGris = null;
+  if (decideSupl) {
+    const items = [['LARS',larsPos,hasLARS],['S/D venas pulmonares',sdNoDescarta?null:sdPos,hasSD],['LAVi',laviPos,hasLAVi],['IVRT',ivrtPos,hasIVRT]];
+    const decisivos = usaMetSupl ? ['los métodos suplementarios']
+      : items.filter(it => supl === 'pos' ? it[1] === true : it[1] === false).map(it => it[0]);
+    const faltan = items.filter(it => !it[2] && it[0] !== 'LAVi').map(it => it[0]);
+    zonaGris = {decisivos, faltan, resultado: lapStatus};
+  }
+  let rama = 'sin_datos';
+  if (lapStatus !== 'sin_datos') {
+    if (decideSupl || lapStatus === 'indeterminado') rama = 'gris';
+    else if (lapStatus === 'elevada') rama = 'tres';
+    else rama = p1 === true ? 'e_ea' : 'cero';
   }
 
   // Criterios para mostrar
@@ -1165,13 +1151,13 @@ function ase2025_motor(p) {
   let cat, hl, sl, ll;
   if (lapStatus === 'elevada') {
     cat = 'Disfunción diastólica'; ll = 'Presiones de llenado (PAI): elevadas';
-    if (grado === 'III')     { hl = 'Disfunción diastólica — Grado III'; sl = 'Patrón de llenado mitral restrictivo (E/A ≥2). Presiones de llenado del VI marcadamente elevadas.'; }
-    else if (grado === 'II') { hl = 'Disfunción diastólica — Grado II';  sl = (ea > 0.8 ? 'Patrón de llenado mitral pseudonormal. ' : '') + 'Presiones de llenado del VI elevadas (E/A <2).'; }
-    else                     { hl = 'Disfunción diastólica — PAI elevada'; sl = 'Presiones de llenado del VI elevadas. Sin E/A no es posible distinguir Grado II de Grado III.'; }
+    if (grado === 'III')     { hl = 'Disfunción diastólica — Grado 3'; sl = 'Patrón de llenado mitral restrictivo (E/A ≥2). Presiones de llenado del VI marcadamente elevadas.'; }
+    else if (grado === 'II') { hl = 'Disfunción diastólica — Grado 2';  sl = (ea > 0.8 ? 'Patrón de llenado mitral pseudonormal. ' : '') + 'Presiones de llenado del VI elevadas (E/A <2).'; }
+    else                     { hl = 'Disfunción diastólica — PAI elevada'; sl = 'Presiones de llenado del VI elevadas. Sin E/A no es posible distinguir grado 2 de grado 3.'; }
   } else if (lapStatus === 'normal') {
     ll = 'Presiones de llenado (PAI): normales';
     if (grado === 'I') {
-      cat = 'Disfunción diastólica'; hl = 'Disfunción diastólica — Grado I';
+      cat = 'Disfunción diastólica'; hl = 'Disfunción diastólica — Grado 1';
       sl = 'Alteración de la relajación del VI (e′ reducida, E/A ≤0.8) con presiones de llenado normales.' + ESF;
     } else if (p.feviReducida) {
       cat = 'Función diastólica'; hl = 'Presiones de llenado normales';
@@ -1209,7 +1195,70 @@ function ase2025_motor(p) {
     hl = 'Datos insuficientes'; sl = 'Ingrese e′, E/e′ o IT/PSAP para estimar la PAI.';
   }
 
-  return _resultado({lapStatus,grado,ddPresente,cr,cat,hl,sl,ll});
+  const camino = {tipo:'f3', p1, p2, p3, larsSust, rama, ea, grado, lap:lapStatus,
+    supl:[['LARS ≤18%',larsPos],['S/D ≤0.67',sdNoDescarta?null:sdPos],['LAVi >34',laviPos],['IVRT ≤70',ivrtPos]],
+    metSupl: usaMetSupl ? p.metSupl : null, suplRes: supl};
+  return _resultado({lapStatus,grado,ddPresente,cr,cat,hl,sl,ll,camino,zg:zonaGris});
+}
+
+// Escenarios especiales con criterios propios (sin grado) o fuera del algoritmo general
+function _algo_esc(k, d){
+  const cr = [], nom = ESC_NOMBRE[k];
+  const LL = {elevada:'Presiones de llenado (PAI): elevadas', normal:'Presiones de llenado (PAI): normales',
+              indeterminado:'Presiones de llenado (PAI): indeterminadas', no_aplica:'Presiones de llenado (PAI): no estimadas'};
+  const fin = (lap, sl) => ({lapStatus:lap, grado:null, ddPresente:null, criterios:cr, categoria:'Escenario especial',
+    headline: lap === 'no_aplica' ? `${nom}: fuera del algoritmo general`
+      : `${nom}: PAI ${lap === 'elevada' ? 'elevada' : lap === 'normal' ? 'normal' : 'indeterminada'}`,
+    sublabel: sl, lapLabel: LL[lap], camino:{tipo:'esc'}, zonaGris:null});
+  if (d.fa && ESC_PROPIO.includes(k))
+    return fin('no_aplica', 'Los criterios propios de este escenario son para ritmo sinusal y la guía no define cómo estimar la PAI cuando además hay FA: no se estima PAI ni grado.');
+  if (ESC_SIN_ALGO.includes(k))
+    return fin('no_aplica', 'La guía no aplica el algoritmo general en este escenario: no se estima PAI ni grado. ' + ESC_GUIA[k]);
+  const eaT = d.ea != null ? d.ea.toFixed(2) : null;
+  let lap, why;
+  if (k === 'mac') {
+    if (d.ea != null) cr.push({grupo:'f3', lbl:`E/A ${eaT} (<0.8 normal · >1.8 elevada)`, pos: d.ea > 1.8 ? true : d.ea < 0.8 ? false : null, nd:false});
+    else cr.push({grupo:'f3', lbl:'E/A no disponible', pos:false, nd:true});
+    if (d.ea == null)      { lap = 'indeterminado'; why = 'Falta E/A.'; }
+    else if (d.ea < 0.8)   { lap = 'normal';  why = `E/A ${eaT} <0.8.`; }
+    else if (d.ea > 1.8)   { lap = 'elevada'; why = `E/A ${eaT} >1.8.`; }
+    else if (d.hasIVRT)    { cr.push({grupo:'f3', lbl:`IVRT ${d.IVRT} ms (<80 → PAI↑)`, pos: d.IVRT < 80, nd:false});
+                             lap = d.IVRT < 80 ? 'elevada' : 'normal'; why = `E/A ${eaT} entre 0.8 y 1.8 e IVRT ${d.IVRT} ms (${d.IVRT < 80 ? '<80' : '≥80'}).`; }
+    else                   { cr.push({grupo:'f3', lbl:'IVRT no disponible', pos:false, nd:true});
+                             lap = 'indeterminado'; why = `E/A ${eaT} entre 0.8 y 1.8: falta IVRT para definir.`; }
+    return fin(lap, why + ' Criterios para MAC moderada/severa: E/e′ no es confiable y la guía no asigna grado.');
+  }
+  if (k === 'htx') {
+    if (d.eeProm == null) { cr.push({grupo:'f3', lbl:'E/e′ promedio no disponible (requiere e′ septal y lateral)', pos:false, nd:true});
+                            lap = 'indeterminado'; why = 'Falta E/e′ promedio (requiere e′ septal y lateral).'; }
+    else {
+      const ee = d.eeProm, eeT = ee.toFixed(1);
+      cr.push({grupo:'f3', lbl:`E/e′ promedio ${eeT} (<7 normal · >14 elevada)`, pos: ee > 14 ? true : ee < 7 ? false : null, nd:false});
+      if (ee < 7)       { lap = 'normal';  why = `E/e′ promedio ${eeT} <7.`; }
+      else if (ee > 14) { lap = 'elevada'; why = `E/e′ promedio ${eeT} >14.`; }
+      else if (d.hasTR) { cr.push({grupo:'f3', lbl:`IT ${d.TR.toFixed(2)} m/s (>2.8 → PAI↑)`, pos: d.TR > 2.8, nd:false});
+                          lap = d.TR > 2.8 ? 'elevada' : 'normal'; why = `E/e′ promedio ${eeT} entre 7 y 14 e IT ${d.TR.toFixed(2)} m/s.`; }
+      else              { cr.push({grupo:'f3', lbl:'IT no disponible', pos:false, nd:true});
+                          lap = 'indeterminado'; why = `E/e′ promedio ${eeT} entre 7 y 14: falta IT (o E/SRIVR, que la calculadora no recibe).`; }
+    }
+    return fin(lap, why + ' Criterios para trasplante cardíaco (Fig. 5); la guía no asigna grado.');
+  }
+  // k === 'ph' — HP no cardíaca (Fig. 6)
+  if (d.ea != null) cr.push({grupo:'f3', lbl:`E/A ${eaT}`, pos:null, nd:false});
+  else cr.push({grupo:'f3', lbl:'E/A no disponible', pos:false, nd:true});
+  if (d.ea == null) { lap = 'indeterminado'; why = 'Falta E/A.'; }
+  else if (d.ea <= 0.8 && d.hasE && d.E <= 50) { lap = 'normal'; why = `E/A ${eaT} ≤0.8 con E ${Math.round(d.E)} cm/s ≤50.`; }
+  else if (d.ea >= 2 && d.eReduced === true)   { lap = 'elevada'; why = `E/A ${eaT} ≥2 con e′ reducida.`; }
+  else if (d.hasLARS) { cr.push({grupo:'f3', lbl:`LARS ${d.LARS.toFixed(1)}% (≤18% → PAI↑)`, pos: d.LARS <= 18, nd:false});
+                        lap = d.LARS <= 18 ? 'elevada' : 'normal'; why = `Zona intermedia: LARS ${d.LARS.toFixed(1)}%.`; }
+  else if (d.eeLat != null) {
+    const el = d.eeLat, elT = el.toFixed(1);
+    cr.push({grupo:'f3', lbl:`E/e′ lateral ${elT} (<8 normal · >13 elevada)`, pos: el > 13 ? true : el < 8 ? false : null, nd:false});
+    lap = el > 13 ? 'elevada' : el < 8 ? 'normal' : 'indeterminado';
+    why = `Zona intermedia: E/e′ lateral ${elT}` + (lap === 'indeterminado' ? ' (entre 8 y 13).' : '.');
+  }
+  else { lap = 'indeterminado'; why = 'Zona intermedia: falta LARS o E/e′ lateral.'; }
+  return fin(lap, why + ' Criterios para HP no cardíaca (Fig. 6): la IT/PSAP no estima la PAI y la guía no asigna grado.');
 }
 
 // Figura 8 — fibrilación auricular
@@ -1225,12 +1274,13 @@ function _algo_FA(v){
   else cr.push({grupo:'fa',lbl:'IT/PSAP no disponible',pos:false,nd:true});
   if(v.hasDT){e4=v.DT<=160;cr.push({grupo:'fa',lbl:`DT ${v.DT} ms (≤160)`,pos:e4,nd:false});}
   else cr.push({grupo:'fa',lbl:'DT mitral (≤160 ms)',pos:false,nd:true});
+  const cam={tipo:'fa',crit:[e1,e2,e3,e4]};
   const crit=[e1,e2,e3,e4];
   const nPos=crit.filter(x=>x===true).length;
   const nNd =crit.filter(x=>x===null).length;
   const CAT='Fibrilación auricular';
   const BASE='Patrón de llenado mitral no gradable por fibrilación auricular. ';
-  if(nNd===4) return _resultado_FA({lapStatus:'sin_datos',cr,cat:CAT,hl:'FA — datos insuficientes',
+  if(nNd===4) return _resultado_FA({camino:cam,lapStatus:'sin_datos',cr,cat:CAT,hl:'FA — datos insuficientes',
     sl:'Ingrese E, E/e′ septal, IT/PSAP o DT para estimar la PAI.',ll:'Presiones de llenado (PAI): datos insuficientes'});
 
   // Suplementarios (solo deciden con exactamente 2 criterios positivos)
@@ -1255,19 +1305,19 @@ function _algo_FA(v){
     else cr.push({grupo:'fa_supl',lbl:'IMC >30 no informado',pos:false,nd:true});
   }
 
-  if(lap==='elevada') return _resultado_FA({lapStatus:'elevada',cr,cat:CAT,hl:'FA — PAI elevada',
+  if(lap==='elevada') return _resultado_FA({camino:cam,lapStatus:'elevada',cr,cat:CAT,hl:'FA — PAI elevada',
     sl:BASE+(nPos>=3?`${nPos} de 4 criterios positivos.`:'2 criterios positivos con al menos 2 de 3 suplementarios (LARS, S/D, IMC).')+' Presiones de llenado del VI elevadas.',
     ll:'Presiones de llenado (PAI): elevadas'});
-  if(lap==='normal') return _resultado_FA({lapStatus:'normal',cr,cat:CAT,hl:'FA — PAI normal',
+  if(lap==='normal') return _resultado_FA({camino:cam,lapStatus:'normal',cr,cat:CAT,hl:'FA — PAI normal',
     sl:BASE+'Sin evidencia de elevación de las presiones de llenado del VI.',ll:'Presiones de llenado (PAI): normales'});
-  return _resultado_FA({lapStatus:'indeterminado',cr,cat:CAT,hl:'FA — PAI indeterminada',
+  return _resultado_FA({camino:cam,lapStatus:'indeterminado',cr,cat:CAT,hl:'FA — PAI indeterminada',
     sl:BASE+(nNd>0?`Falta${nNd>1?'n':''} ${nNd} de los 4 criterios y el resultado depende de ${nNd>1?'ellos':'él'}.`
       :'2 de 4 criterios positivos: se requieren al menos 2 de 3 suplementarios (LARS <18%, S/D <1, IMC >30) para PAI elevada, o los 3 negativos para PAI normal.'),
     ll:'Presiones de llenado (PAI): indeterminadas'});
 }
 
-function _resultado(o){return{lapStatus:o.lapStatus,grado:o.grado,ddPresente:o.ddPresente,criterios:o.cr,categoria:o.cat,headline:o.hl,sublabel:o.sl,lapLabel:o.ll};}
-function _resultado_FA(o){return{lapStatus:o.lapStatus,grado:null,ddPresente:null,criterios:o.cr,categoria:o.cat,headline:o.hl,sublabel:o.sl,lapLabel:o.ll};}
+function _resultado(o){return{lapStatus:o.lapStatus,grado:o.grado,ddPresente:o.ddPresente,criterios:o.cr,categoria:o.cat,headline:o.hl,sublabel:o.sl,lapLabel:o.ll,camino:o.camino||null,zonaGris:o.zg||null};}
+function _resultado_FA(o){return{lapStatus:o.lapStatus,grado:null,ddPresente:null,criterios:o.cr,categoria:o.cat,headline:o.hl,sublabel:o.sl,lapLabel:o.ll,camino:o.camino?{...o.camino,lap:o.lapStatus}:null,zonaGris:null};}
 
 // H2FPEF — categorías por puntaje (Reddy 2018; ASE 2025, sección 16.D)
 function h2clase(total){ return total <= 1 ? 'low' : total <= 5 ? 'mid' : 'high'; }
@@ -1278,13 +1328,19 @@ let _stale = false;
 let _calculado = false;
 let _aiMode = 'vol'; // 'vol' | 'area'
 
-function v(id){ const el=document.getElementById(id); if(!el)return null; const s=el.value.replace(',','.').trim(); if(s==='')return null; const n=parseFloat(s); return isNaN(n)?null:n; }
+function v(id){ const el=document.getElementById(id); if(!el)return null; const s=el.value.replace(',','.').trim(); if(s==='')return null; const n=parseFloat(s); return isNaN(n)||n===0?null:n; }  // 0 = sin dato (v2.3.2)
+function camposEnCero(){ return Object.keys(CAMPO).filter(k=>{ const el=document.getElementById(CAMPO[k]); const s=el.value.replace(',','.').trim(); return !el.disabled && s!=='' && parseFloat(s)===0; }).map(k=>k==='LAVi'&&_aiMode==='area'?'Área AI':RANGOS[k][0]); }
 function chip(group){ const el=document.querySelector(`[data-group="${group}"].on`); return el?el.dataset.val:null; }
 
+function syncPressed(){
+  document.querySelectorAll('.chip,.esc-opt,.aio,.h2tb').forEach(b=>b.setAttribute('aria-pressed', b.classList.contains('on')?'true':'false'));
+  [['escBtn','escPanel'],['suplBtn','suplBody'],['h2trig','h2panel']].forEach(([b,p])=>{ const x=document.getElementById(b), y=document.getElementById(p); if(x&&y) x.setAttribute('aria-expanded', y.classList.contains('open')?'true':'false'); });
+}
 function setChip(el){
   const group=el.dataset.group;
   document.querySelectorAll(`[data-group="${group}"]`).forEach(c=>c.classList.remove('on'));
   el.classList.add('on');
+  if(group==='edad'){ document.getElementById('chips-edad').classList.remove('need'); ocultarCalcMsg(); }
   markStale();
   updateContextHints();
   if(group==='ritmo' && el.dataset.val==='fa'){
@@ -1292,6 +1348,7 @@ function setChip(el){
     document.getElementById('suplBtn').classList.add('open');
     document.getElementById('suplBody').classList.add('open');
   }
+  syncPressed();
 }
 
 function updateContextHints(){
@@ -1301,7 +1358,7 @@ function updateContextHints(){
     '2':{sep:'Normal \u22656 cm/s (40\u201365 a)',lat:'Normal \u22658 cm/s (40\u201365 a)'},
     '3':{sep:'Normal \u22656 cm/s (>65 a)',lat:'Normal \u22657 cm/s (>65 a)'},
   };
-  const h=hints[edad]||hints['2'];
+  const h=hints[edad]||{sep:'Elegí la edad para ver el corte',lat:'Elegí la edad para ver el corte'};
   document.getElementById('hint-eSep').textContent=h.sep;
   document.getElementById('hint-eLat').textContent=h.lat;
   // FA
@@ -1334,6 +1391,7 @@ function setAI(btn,mode){
     inp.placeholder='\u2014';
   }
   markStale();
+  syncPressed();
 }
 
 function toggleEsc(){
@@ -1341,9 +1399,10 @@ function toggleEsc(){
   const panel=document.getElementById('escPanel');
   btn.classList.toggle('open');
   panel.classList.toggle('open');
+  syncPressed();
 }
 let _esc = null; // escenario especial activo: {key,name,hint}
-const ESC_EXCLUIDOS = ['mac','mr','ms','ph','constric','htx','lvad']; // fuera del algoritmo general (Fig. 3)
+const ESC_EXCLUIDOS = ['mac','mr','ms','ph','constric','htx','lvad','mvr']; // fuera del algoritmo general (Fig. 3)
 function setEsc(el,key,hint){
   document.querySelectorAll('.esc-opt').forEach(o=>o.classList.remove('on'));
   el.classList.add('on');
@@ -1363,6 +1422,7 @@ function setEsc(el,key,hint){
     badge.style.display='none';
     hintEl.classList.remove('show');
   }
+  syncPressed();
 }
 
 function toggleSupl(){
@@ -1370,6 +1430,7 @@ function toggleSupl(){
   const body=document.getElementById('suplBody');
   btn.classList.toggle('open');
   body.classList.toggle('open');
+  syncPressed();
 }
 
 function markStale(){
@@ -1429,7 +1490,7 @@ function resetForm(){
   document.querySelectorAll('[data-group="metsup"]').forEach(c=>c.classList.toggle('on',c.dataset.val==='ne'));
   document.getElementById('resultWrap').style.display='none';
   document.getElementById('staleBar').classList.remove('show');
-  _stale=false; _calculado=false;
+  _stale=false; _calculado=false; _ultimoLog='';
   // Reset PSAP auto-calc state
   _psapAutoCalc = false;
   const psapHint = document.getElementById('hint-PSAP');
@@ -1440,7 +1501,8 @@ function resetForm(){
   document.querySelectorAll('[data-group="fevi"]').forEach(c=>c.classList.remove('on'));
   document.querySelector('[data-val="norm"]').classList.add('on');
   document.querySelectorAll('[data-group="edad"]').forEach(c=>c.classList.remove('on'));
-  document.querySelector('[data-val="2"]').classList.add('on');
+  document.getElementById('chips-edad').classList.remove('need');
+  ocultarCalcMsg();
   setEsc(document.querySelector('.esc-opt'),'','');
   updateContextHints();
   h2reset();
@@ -1453,21 +1515,35 @@ const ICOABN=`<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>`;
 const ICOOK =`<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>`;
 const ICOND =`<svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg>`;
 
-function calcular(){
-  _stale=false;
-  document.getElementById('staleBar').classList.remove('show');
+function calcular(opts){
+  opts = opts || {};
 
   // Validar que haya al menos un parámetro ingresado
   const camposMain=['inp-E','inp-A','inp-eSep','inp-eLat','inp-TR','inp-PSAP','inp-LAVi','inp-LARS','inp-SD','inp-IVRT','inp-DT'];
-  const hayDatos=camposMain.some(id=>{const el=document.getElementById(id);return el&&el.value.trim()!=='';});
+  const hayDatos=camposMain.some(id=>v(id)!=null);
   if (!hayDatos){
-    alert('Ingrese al menos un par\u00e1metro para calcular.');
+    mostrarCalcMsg(camposEnCero().length?'El 0 se toma como sin dato. Cargá al menos un parámetro medido para calcular.':'Cargá al menos un parámetro para calcular.');
     return;
   }
 
   const ritmoFA = chip('ritmo')==='fa';
   const feviReducida = chip('fevi')==='red';
-  const grupoEdad = parseInt(chip('edad')||'2');
+  // La edad es obligatoria siempre: define los cortes de e′ (Tabla 6) y la edad >60 del H₂FPEF
+  if (!chip('edad')){
+    document.getElementById('chips-edad').classList.add('need');
+    mostrarCalcMsg('Elegí el rango de edad: es obligatorio (define el corte de e′ y suma al H₂FPEF).');
+    document.getElementById('chips-edad').scrollIntoView({behavior:'smooth',block:'center'});
+    return;
+  }
+  // Valores fuera de lo esperable: preguntar antes de calcular
+  if (!opts.sinChequeo){
+    const raros = revisarRangos(ritmoFA);
+    if (raros.length){ abrirRango(raros); return; }
+  }
+  ocultarCalcMsg();
+  _stale=false;
+  document.getElementById('staleBar').classList.remove('show');
+  const grupoEdad = chip('edad') ? parseInt(chip('edad')) : null;
 
   // LAVi: en modo área se pasa null al motor (ASE 2025 no define corte por área);
   // el valor se muestra en el resultado como dato no utilizado
@@ -1487,6 +1563,7 @@ function calcular(){
     IVRT: v('inp-IVRT'), DT: ritmoFA?v('inp-DT'):null,
     imc30: ritmoFA ? (imc==='si'?true:imc==='no'?false:null) : null,
     metSupl: ritmoFA ? null : (ms==='pos'?true:ms==='neg'?false:null),
+    escenario: _esc ? _esc.key : null,
   };
 
   const res = ase2025_motor(params);
@@ -1513,7 +1590,7 @@ function calcular(){
   h2autoFill(params, res);
 
   document.getElementById('resultWrap').style.display='block';
-  setTimeout(()=>document.getElementById('resultWrap').scrollIntoView({behavior:'smooth',block:'start'}),60);
+  setTimeout(()=>{ const w=document.getElementById('resultWrap'); w.scrollIntoView({behavior:'smooth',block:'start'}); w.focus({preventScroll:true}); },60);
 }
 
 function hasMainInputs(p){
@@ -1524,13 +1601,15 @@ function renderResultado(res, params){
   const lap=res.lapStatus;
   const grado=res.grado;
 
-  // DD por Fig. 2 con PAI normal y sin criterios de Grado I
+  // DD por Fig. 2 con PAI normal y sin criterios de grado 1
   const ddSinGrado = lap==='normal' && !grado && res.ddPresente===true && !params.feviReducida;
 
   // Clases semánticas
   const cls = lap==='elevada'?'elev':(lap==='normal'&&grado==='I')||ddSinGrado?'gr1':lap==='normal'?'norm':'indet';
-  const badgeTxt = grado||( ddSinGrado?'DD':lap==='normal'?'N':lap==='elevada'?(params.ritmoFA?'\u2191':'DD'):'?' );
-  const paiTxt = res.lapLabel.replace('Presiones de llenado (PAI): ','PAI ');
+  const esEsc = res.camino && res.camino.tipo==='esc';
+  const badgeTxt = grado ? GR[grado] : lap==='no_aplica' ? '\u2014'
+    : ( ddSinGrado?'DD':lap==='normal'?'N':lap==='elevada'?((params.ritmoFA||esEsc)?'\u2191':'DD'):'?' );
+  const paiTxt = res.lapLabel.replace('Presiones de llenado (PAI): ','PAI ').replace(/(normal|elevad|indeterminad|estimad)(es|as)$/,(m,r,x)=>x==='es'?r:r+'a');
 
   // Aplicar estilos
   document.getElementById('rc').className='rc '+cls;
@@ -1546,7 +1625,7 @@ function renderResultado(res, params){
   document.getElementById('pdot').className='pdot '+cls;
   document.getElementById('paitxt').textContent=paiTxt;
 
-  renderAvisos(params);
+  renderAvisos(params, res);
 
   // E/A row
   const ea = params.E && params.A && params.A>0 ? params.E/params.A : null;
@@ -1556,9 +1635,9 @@ function renderResultado(res, params){
     document.getElementById('eaVal').textContent=ea.toFixed(2);
     const concEl=document.getElementById('eaConc');
     concEl.className='conc '+cls;
-    const concTxt = grado==='III'?`Grado III \u00b7 E/A \u22652 (patr\u00f3n restrictivo)`
-      :grado==='II'?`Grado II \u00b7 E/A <2`
-      :grado==='I'?`Grado I \u00b7 E/A \u22640.8 + PAI normal`:'—';
+    const concTxt = grado==='III'?`Grado 3 \u00b7 E/A \u22652 (patr\u00f3n restrictivo)`
+      :grado==='II'?`Grado 2 \u00b7 E/A <2`
+      :grado==='I'?`Grado 1 \u00b7 E/A \u22640.8 + PAI normal`:'—';
     concEl.textContent=concTxt;
   } else {
     eaRow.style.display='none';
@@ -1580,8 +1659,52 @@ function renderResultado(res, params){
     grid.appendChild(d);
   };
 
-  if(f3Crs.length){ const h=document.createElement('div');h.className='plbl';h.textContent=params.ritmoFA?'Criterios (Fig. 8)':'Par\u00e1metros pilares';grid.appendChild(h); f3Crs.forEach(renderParam); }
+  if(f3Crs.length){ const h=document.createElement('div');h.className='plbl';h.textContent=params.ritmoFA?'Criterios (Fig. 8)':esEsc?'Criterios del escenario':'Par\u00e1metros pilares';grid.appendChild(h); f3Crs.forEach(renderParam); }
   if(suplCrs.length){ const h=document.createElement('div');h.className='supl-header';h.textContent='Par\u00e1metros adicionales';grid.appendChild(h); suplCrs.forEach(renderParam); }
+
+  // Camino en el algoritmo
+  const cam=document.getElementById('camino');
+  cam.innerHTML = (res.camino && res.camino.tipo!=='esc' && lap!=='sin_datos') ? renderCamino(res.camino) : '';
+}
+
+// ══════════════════════════════════════════════
+// CAMINO EN EL ALGORITMO (diagrama) — v2.3.0
+// c = res.camino; sin c → versión estática para el modal
+// ══════════════════════════════════════════════
+function renderCamino(c){
+  const est = !c;
+  const pill = (txt,v) => `<span class="cam-pill ${est?'':v===true?'abn':v===false?'ok':'nd'}">${txt}${est?'':v===true?' \u2191':v===false?' \u2713':' \u00b7 sin dato'}</span>`;
+  const opt = (b,t,on,tone) => `<div class="cam-opt ${tone}${on?' on':''}"><b>${b}</b>${t}</div>`;
+  const step = (lbl,body) => `<div class="cam-step"><div class="cam-lbl">${lbl}</div>${body}</div>`;
+  const AR = '<div class="cam-arrow">\u2193</div>';
+  if (c && c.tipo==='fa'){
+    const n = c.crit.filter(x=>x===true).length, nd = c.crit.filter(x=>x===null).length;
+    const r = c.lap==='elevada' && n>=3 ? 'alto' : (c.lap==='normal' && n+nd<=1) ? 'bajo' : (c.lap==='sin_datos' ? '' : 'medio');
+    return `<div class="cam"><div class="cam-h">Camino en el algoritmo (Fig. 8, FA)</div>`+
+      step('1 \u00b7 Criterios', `<div class="cam-pills">${pill('E \u2265100',c.crit[0])}${pill('E/e\u2032 septal >11',c.crit[1])}${pill('IT >2.8 o PSAP >35',c.crit[2])}${pill('DT \u2264160',c.crit[3])}</div>`+
+        `<div class="cam-note">${n} de 4 positivos${nd?` \u00b7 ${nd} sin dato`:''}</div>`)+AR+
+      step('2 \u00b7 Cuántos son positivos', `<div class="cam-opts">${opt('0 o 1','PAI normal',r==='bajo','ok')}${opt('2','Parámetros adicionales: LARS, S/D, IMC',r==='medio','gray')}${opt('3 o 4','PAI elevada',r==='alto','abn')}</div>`)+
+      `</div>`;
+  }
+  const p = est ? {} : c;
+  const n = est ? 0 : [p.p1,p.p2,p.p3].filter(x=>x===true).length;
+  const disp = est ? 0 : [p.p1,p.p2,p.p3].filter(x=>x!==null).length;
+  let h = `<div class="cam${est?' estatico':''}">`+(est?'':'<div class="cam-h">Camino en el algoritmo (Fig. 3)</div>');
+  h += step('1 \u00b7 Parámetros pilares', `<div class="cam-pills">${pill('e\u2032 reducida',p.p1)}${pill(p.larsSust==='ee'?'E/e\u2032 (LARS)':'E/e\u2032 alto',p.p2)}${pill(p.larsSust==='it'?'IT/PSAP (LARS)':'IT/PSAP alta',p.p3)}</div>`+
+    (est?'':`<div class="cam-note">${n} de ${disp} anormales${disp<3?` \u00b7 ${3-disp} sin dato`:''}</div>`));
+  h += AR + step('2 \u00b7 Cuántos son anormales', `<div class="cam-opts">${opt('0','PAI normal',p.rama==='cero','ok')}${opt('Solo e\u2032 y E/A \u22640.8','PAI normal',p.rama==='e_ea','ok')}${opt('1 o 2 (zona gris)','Parámetros adicionales',p.rama==='gris','gray')}${opt('3','PAI elevada',p.rama==='tres','abn')}</div>`);
+  if (est || p.rama==='gris'){
+    const sp = est ? '' : p.supl.map(x=>pill(x[0],x[1])).join('') + (p.metSupl!=null?pill('Métodos suplementarios',p.metSupl):'');
+    const sr = est ? '' : p.suplRes;
+    h += AR + step('3 \u00b7 Parámetros adicionales', (est?`<div class="cam-pills">${pill('LARS \u226418%')}${pill('S/D \u22640.67')}${pill('LAVi >34')}${pill('IVRT \u226470')}</div>`:`<div class="cam-pills">${sp}</div>`)+
+      `<div class="cam-opts" style="margin-top:6px">${opt('\u22651 anormal','PAI elevada',sr==='pos','abn')}${opt('Ninguno anormal','PAI normal',sr==='neg','ok')}${opt('Sin datos','PAI indeterminada',sr==='nd','gray')}</div>`);
+  }
+  if (est || p.lap==='elevada' || p.lap==='normal'){
+    const g = est ? null : p.grado;
+    const nota = (!est && !g) ? `<div class="cam-note">${p.lap==='normal'?'PAI normal sin criterios de grado 1.':'Sin E/A no se puede separar grado 2 de grado 3.'}</div>` : '';
+    h += AR + step((est?'4':(p.rama==='gris'?'4':'3'))+' \u00b7 Grado', `<div class="cam-opts">${opt('Grado 1','PAI normal + e\u2032\u2193 + E/A \u22640.8',g==='I','gray')}${opt('Grado 2','PAI elevada + E/A <2',g==='II','abn')}${opt('Grado 3','PAI elevada + E/A \u22652',g==='III','abn')}</div>`+nota);
+  }
+  return h + '</div>';
 }
 
 // ══════════════════════════════════════════════
@@ -1598,21 +1721,127 @@ function fueraDeRango(params){
   return Object.keys(RANGOS).filter(k=>params[k]!=null && (params[k]<RANGOS[k][1] || params[k]>RANGOS[k][2]))
     .map(k=>{ const r=RANGOS[k]; return `${r[0]} ${params[k]} ${r[3]}`.trim()+` (esperable ${r[1]}\u2013${r[2]})`; });
 }
-function renderAvisos(params){
+function renderAvisos(params, res){
   const box=document.getElementById('avisos');
   let html='';
   if(_esc){
-    html+=`<div class="aviso esc"><strong>Escenario: ${_esc.name}.</strong> `+
-      (ESC_EXCLUIDOS.includes(_esc.key)
-        ? 'La gu\u00eda excluye este escenario del algoritmo general; el resultado de arriba es solo orientativo. '
-        : 'Las velocidades anulares son menos precisas en este escenario; interprete el resultado con cautela. ')+
-      _esc.hint+'</div>';
+    const esEsc = res && res.camino && res.camino.tipo==='esc';
+    if(esEsc && ESC_PROPIO.includes(_esc.key) && res.lapStatus!=='no_aplica')
+      html+=`<div class="aviso esc"><strong>Escenario: ${_esc.name}.</strong> Se usaron los criterios propios de este escenario. `+_esc.hint+'</div>';
+    else if(esEsc)
+      html+=`<div class="aviso esc"><strong>Escenario: ${_esc.name}.</strong> No se aplica el algoritmo general.</div>`;
+    else
+      html+=`<div class="aviso esc"><strong>Escenario: ${_esc.name}.</strong> `+
+        (ESC_EXCLUIDOS.includes(_esc.key)
+          ? 'La gu\u00eda excluye este escenario del algoritmo general; el resultado de arriba es solo orientativo. '
+          : 'Las velocidades anulares son menos precisas en este escenario; interprete el resultado con cautela. ')+
+        _esc.hint+'</div>';
   }
+  // Zona gris: qué parámetro adicional definió el resultado
+  if(res && res.zonaGris){
+    const z=res.zonaGris;
+    const lista=z.decisivos.length>1 ? z.decisivos.slice(0,-1).join(', ')+' y '+z.decisivos[z.decisivos.length-1] : (z.decisivos[0]||'los parámetros adicionales');
+    const solo=z.decisivos.length===1 ? ' sola' : '';
+    html+=`<div class="aviso warn"><strong>Zona gris:</strong> los parámetros pilares no alcanzaron y la PAI ${z.resultado==='elevada'?'elevada':'normal'} la definió ${z.decisivos.length>1?'la combinación de '+lista:lista+solo}.`+
+      (z.faltan.length?` Para confirmarlo, sumá ${z.faltan.length>1?z.faltan.slice(0,-1).join(', ')+' o '+z.faltan[z.faltan.length-1]:z.faltan[0]}.`:'')+'</div>';
+  }
+  // IT/PSAP faltante (parámetro pilar o criterio de FA)
+  const esEscIT = res && res.camino && res.camino.tipo==='esc';
+  if(!esEscIT && params.TR==null && params.PSAP==null && res && res.lapStatus!=='sin_datos'){
+    const define = res.lapStatus==='indeterminado' || res.zonaGris;
+    html+=`<div class="aviso info"><strong>Falta la IT.</strong> La velocidad máxima de IT es ${params.ritmoFA?'uno de los 4 criterios en FA':'uno de los 3 parámetros pilares'}`+
+      (define?' y podría definir este caso':'')+'. Si es medible, cargala.</div>';
+  }
+  const ceros=camposEnCero();
+  if(ceros.length) html+=`<div class="aviso info"><strong>Cargado en 0:</strong> ${ceros.join(', ')}. Se tomó como sin dato, no como valor normal.</div>`;
   const raros=fueraDeRango(params);
   if(raros.length) html+=`<div class="aviso warn"><strong>Revise unidades o tipeo:</strong> ${raros.join(' \u00b7 ')}.</div>`;
   if(params.areaAI!=null) html+=`<div class="aviso info">\u00c1rea AI ${params.areaAI} cm\u00b2: no entra en el c\u00e1lculo (ASE 2025 utiliza LAVi &gt;34 ml/m\u00b2).</div>`;
   box.innerHTML=html;
 }
+
+// ══════════════════════════════════════════════
+// CHEQUEO DE VALORES ANTES DE CALCULAR — v2.3.0
+// Si un valor está fuera de RANGOS se sugiere la corrección más probable
+// (coma corrida o unidad cambiada) y se pregunta antes de calcular.
+// ══════════════════════════════════════════════
+const CAMPO = {E:'inp-E',A:'inp-A',eSep:'inp-eSep',eLat:'inp-eLat',TR:'inp-TR',PSAP:'inp-PSAP',
+  LAVi:'inp-LAVi',LARS:'inp-LARS',SD:'inp-SD',IVRT:'inp-IVRT',DT:'inp-DT'};
+const FACTORES = { // multiplicadores probables según el error típico de cada campo
+  E:[100,10,0.1], A:[100,10,0.1], eSep:[100,10,0.1], eLat:[100,10,0.1],
+  TR:[0.1,0.01,10], PSAP:[0.1,10], LAVi:[0.1,10], LARS:[100,10,0.1], SD:[0.1,10],
+  IVRT:[1000,10,0.1], DT:[1000,10,0.1]
+};
+// Límites de lo físicamente posible (los mismos que valida la planilla): fuera de esto no se calcula
+const LIM = {E:500,A:500,eSep:50,eLat:60,TR:12,PSAP:300,LAVi:300,LARS:140,SD:8,IVRT:500,DT:1000};
+let _rangoPend = [];
+function _redondear(x){ return Math.round(x*100)/100; }
+function sugerirValor(k,val){
+  const r=RANGOS[k];
+  const cand=[...new Set(FACTORES[k].map(f=>_redondear(val*f)).filter(x=>x>=r[1]&&x<=r[2]))];
+  return cand.length===1 ? cand[0] : null;  // si hay más de una opción posible, no se adivina
+}
+function revisarRangos(ritmoFA){
+  const claves=Object.keys(CAMPO).filter(k=>{
+    if(ritmoFA && k==='A') return false;
+    if(!ritmoFA && k==='DT') return false;
+    if(k==='PSAP' && _psapAutoCalc) return false;   // derivada de la IT: se revisa la IT
+    if(k==='LAVi' && _aiMode==='area') return false;
+    return true;
+  });
+  const out=[];
+  claves.forEach(k=>{
+    const val=v(CAMPO[k]); if(val==null) return;
+    const r=RANGOS[k];
+    if(val<r[1]||val>r[2]) out.push({k,val,sug:sugerirValor(k,val),imp:val<0||val>LIM[k]});
+  });
+  return out;
+}
+function abrirRango(raros){
+  _rangoPend=raros;
+  const u=k=>RANGOS[k][3]?' '+RANGOS[k][3]:'';
+  document.getElementById('rangoLista').innerHTML=raros.map(x=>{
+    const r=RANGOS[x.k];
+    return `<div class="rg-item"><strong>${r[0]}:</strong> cargaste ${x.val}${u(x.k)}. `+
+      (x.sug!=null?`¿Quisiste decir <strong>${x.sug}${u(x.k)}</strong>?`:`Esperable entre ${r[1]} y ${r[2]}${u(x.k)}.`)+'</div>';
+  }).join('');
+  const haySug=raros.some(x=>x.sug!=null);
+  document.getElementById('rangoBtns').innerHTML=
+    (haySug?`<button class="rg-btn pri" onclick="corregirYCalcular()">Corregir y calcular</button>`:'')+
+    (raros.some(x=>x.imp)?'':`<button class="rg-btn" onclick="cerrarRango();calcular({sinChequeo:true})">Calcular igual</button>`)+
+    `<button class="rg-btn" onclick="revisarCampo()">Revisar</button>`;
+  document.getElementById('rangoOverlay').classList.add('show');
+  document.body.style.overflow='hidden';
+  const pb=document.querySelector('#rangoBtns .rg-btn'); if(pb) pb.focus();
+  gaEvent('valor_fuera_de_rango',{campos:raros.map(x=>x.k).join(','),app_version:APP_VERSION});
+}
+function cerrarRango(){
+  document.getElementById('rangoOverlay').classList.remove('show');
+  document.body.style.overflow='';
+}
+function corregirYCalcular(){
+  _rangoPend.forEach(x=>{
+    if(x.sug==null) return;
+    const el=document.getElementById(CAMPO[x.k]);
+    el.value=String(x.sug);
+    if(x.k==='TR') onTRInput();
+    else if(x.k==='PSAP') onPsapManual();
+  });
+  cerrarRango();
+  calcular({sinChequeo:!_rangoPend.some(x=>x.imp && x.sug==null)});
+}
+function revisarCampo(){
+  cerrarRango();
+  const x=_rangoPend[0]; if(!x) return;
+  const el=document.getElementById(CAMPO[x.k]);
+  if(x.k==='LARS'||x.k==='SD'||x.k==='IVRT'||x.k==='DT'){
+    document.getElementById('suplBtn').classList.add('open');
+    document.getElementById('suplBody').classList.add('open');
+  }
+  el.focus(); el.select();
+}
+function mostrarCalcMsg(t){ const m=document.getElementById('calcMsg'); m.textContent=t; m.classList.add('show'); }
+function ocultarCalcMsg(){ const m=document.getElementById('calcMsg'); if(m) m.classList.remove('show'); }
 
 // ══════════════════════════════════════════════
 // LOGGING GOOGLE SHEETS
@@ -1621,8 +1850,12 @@ const ENABLE_LOGGING = true;
 const LOG_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz0JwcGxElLQ5K8oubarhnZeb9oB5HlmMdTlyNlAHcVS5QZr1GhJajGSmOHNmaT_zVi/exec';
 const LOG_TOKEN = '9999';
 
+let _ultimoLog = '';  // evita registrar dos veces el mismo cálculo si se vuelve a apretar Calcular
 function enviarLog(params, res){
   if(!ENABLE_LOGGING) return;
+  const sig = JSON.stringify(params);
+  if(sig === _ultimoLog) return;
+  _ultimoLog = sig;
   const data = {
     tipo: 'diastolico',
     token: LOG_TOKEN,
@@ -1632,6 +1865,7 @@ function enviarLog(params, res){
     fevi: params.feviReducida ? '<50%' : '>=50%',
     edad: params.grupoEdad,
     escenario: document.querySelector('.esc-opt.on')?.textContent?.trim() || 'Ninguno',
+    escKey: params.escenario || '', psapManual: params.psapManual, metSupl: params.metSupl, imc30: params.imc30,
     E: params.E, A: params.A,
     eSep: params.eSep, eLat: params.eLat,
     TR: params.TR, PSAP: params.PSAP,
@@ -1644,8 +1878,9 @@ function enviarLog(params, res){
   fetch(LOG_ENDPOINT, {
     method: 'POST',
     body: JSON.stringify(data),
-    headers: { 'Content-Type': 'text/plain' }
-  }).catch(()=>{});
+    headers: { 'Content-Type': 'text/plain' },
+    keepalive: true   // el registro sale aunque se cierre la página enseguida
+  }).catch(()=>{ _ultimoLog = ''; });
 }
 
 // ══════════════════════════════════════════════
@@ -1677,7 +1912,6 @@ function _h2doLog(){
   if(sig === _h2lastPayload) return;  // dedupe
   _h2lastPayload = sig;
 
-  const prob = H2PR[Math.min(total,9)];
   const clase = {low:'baja',mid:'intermedia',high:'alta'}[h2clase(total)];
 
   const data = {
@@ -1692,7 +1926,6 @@ function _h2doLog(){
     edad60: H2S.age,
     ee9:    H2S.ee,
     score:  total,
-    probabilidad: prob,
     clase:  clase,
     lap_diastolico: _h2ctx.lapStatus || 'no_calculado'
   };
@@ -1724,8 +1957,9 @@ window.addEventListener('pagehide', _h2doLog);
 // ══════════════════════════════════════════════
 // MODAL
 // ══════════════════════════════════════════════
-function showModal(){ document.getElementById('modalOverlay').classList.add('show'); document.body.style.overflow='hidden'; }
-function closeModal(){ document.getElementById('modalOverlay').classList.remove('show'); document.body.style.overflow=''; }
+let _opener=null;
+function showModal(){ _opener=document.activeElement; const o=document.getElementById('modalOverlay'); o.classList.add('show'); document.body.style.overflow='hidden'; const c=o.querySelector('.modal-close'); if(c) c.focus(); }
+function closeModal(){ const o=document.getElementById('modalOverlay'); if(!o.classList.contains('show')) return; o.classList.remove('show'); document.body.style.overflow=''; if(_opener&&_opener.focus) _opener.focus(); }
 function closeModalOutside(e){ if(e.target===document.getElementById('modalOverlay')) closeModal(); }
 
 // ══════════════════════════════════════════════
@@ -1737,11 +1971,14 @@ function verPrivacidad(e){ e.preventDefault(); const d=document.getElementById('
 // ══════════════════════════════════════════════
 // INIT
 // ══════════════════════════════════════════════
-document.addEventListener('keydown',e=>{ if(e.key==='Escape') closeModal(); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal(); cerrarRango(); } });
 updateContextHints();
+document.getElementById('caminoModal').innerHTML = renderCamino(null);
 
 // Sincronizar footer con APP_VERSION
 document.getElementById('footerVersion').textContent = 'v' + APP_VERSION;
+if(!ENABLE_LOGGING){ const pt=document.getElementById('privTxt'); if(pt) pt.innerHTML='<strong>En la versión publicada, cada cálculo se registra</strong> de forma anónima: valores, contexto y resultado, sin datos del paciente. Esta vista previa no envía nada.'; }
+syncPressed();
 
 
 // ══════════════════════════════════════════════
@@ -1750,7 +1987,6 @@ document.getElementById('footerVersion').textContent = 'v' + APP_VERSION;
 // ══════════════════════════════════════════════
 const H2S = {h:false,ht:false,fa:false,age:false,ph:false,ee:false};
 const H2P = {h:2,ht:1,fa:3,age:1,ph:1,ee:1};
-const H2PR= [1,2,5,15,30,50,72,86,95,99]; // solo para el log; no se muestra (pendiente de verificar contra Reddy 2018)
 const H2M = {};  // variables que el usuario marcó a mano: el autocompletado no las pisa
 let _h2ctx = {lapStatus:'',grado:null};
 
@@ -1774,6 +2010,7 @@ function h2updateRow(key){
   const btns = vr.querySelectorAll('.h2tb');  // [No, Sí]
   btns[0].classList.toggle('on', !on);
   btns[1].classList.toggle('on', on);
+  btns.forEach(b=>b.setAttribute('aria-pressed', b.classList.contains('on')?'true':'false'));
 }
 
 function h2reset(){
@@ -1843,8 +2080,8 @@ function h2updateScore(){
   if(cls==='low'||!lap){aseBlock.classList.remove('show');return;}
   aseBlock.classList.add('show');
   let msg='';
-  if(lap==='elevada') msg=' El resultado diastólico ASE 2025 muestra <span class="hbadge e">PAI elevada'+(grado?' · Grado '+grado:'')+'</span> — confirma elevación de presiones de llenado y refuerza el diagnóstico de ICFEp.';
-  else if(lap==='normal'&&grado==='I') msg=' El resultado diastólico muestra <span class="hbadge n">Grado I · PAI normal</span> — relajación deteriorada sin elevación de PAI al reposo. Dado el score, se recomienda eco de esfuerzo para descartar elevación inducida por ejercicio.';
+  if(lap==='elevada') msg=' El resultado diastólico ASE 2025 muestra <span class="hbadge e">PAI elevada'+(grado?' · Grado '+(GR[grado]||grado):'')+'</span> — confirma elevación de presiones de llenado y refuerza el diagnóstico de ICFEp.';
+  else if(lap==='normal'&&grado==='I') msg=' El resultado diastólico muestra <span class="hbadge n">Grado 1 · PAI normal</span> — relajación deteriorada sin elevación de PAI al reposo. Dado el score, se recomienda eco de esfuerzo para descartar elevación inducida por ejercicio.';
   else if(lap==='normal') msg=' El resultado diastólico muestra <span class="hbadge n">PAI normal en reposo</span> — discordante con el score H₂FPEF. Considere eco de esfuerzo o cateterismo derecho.';
   else msg=' El resultado diastólico es <span class="hbadge i">Indeterminado</span>. En el contexto de score '+(cls==='mid'?'intermedio':'alto')+', completá los parámetros ecográficos o considerá evaluación de esfuerzo.';
   aseBody.innerHTML=msg;
@@ -1858,6 +2095,7 @@ function toggleH2(){
   panel.classList.toggle('open',open);
   arr.classList.toggle('open',open);
   trig.classList.toggle('open',open);
+  trig.setAttribute('aria-expanded', String(open));
   if(open){
     _h2panelOpened = true;       // marca que el panel fue abierto
     h2updateScore();
@@ -1877,8 +2115,7 @@ function h2autoFill(params,res){
   // Obesidad: si se informó IMC >30 en el algoritmo de FA
   if(params.imc30!=null&&!H2M.h) H2S.h=params.imc30;
   // Edad >60 — deducible solo en rangos extremos (20–39 → no; >65 → sí); 40–65 queda como esté
-  if(params.grupoEdad===1) H2S.age=false;
-  else if(params.grupoEdad===3) H2S.age=true;
+  if(!H2M.age){ if(params.grupoEdad===1) H2S.age=false; else if(params.grupoEdad===3) H2S.age=true; }
   // Contexto ASE
   _h2ctx={lapStatus:res.lapStatus,grado:res.grado};
   Object.keys(H2S).forEach(k=>h2updateRow(k));
@@ -1888,7 +2125,16 @@ function h2autoFill(params,res){
 
 // Estado inicial de los botones No/Sí
 Object.keys(H2S).forEach(k=>h2updateRow(k));
+syncPressed();
 
+// PWA: registrar el service worker y buscar versión nueva en cada apertura
+if('serviceWorker' in navigator){
+  window.addEventListener('load',()=>{
+    navigator.serviceWorker.register('service-worker.js',{updateViaCache:'none'})
+      .then(reg=>reg.update())
+      .catch(()=>{});
+  });
+}
 </script>
 </body>
 </html>

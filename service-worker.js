@@ -5,10 +5,11 @@
  * - Google Fonts: css (stale-while-revalidate), woff/woff2 (cache-first)
  * Auto-update:
  * - En install → self.skipWaiting() para activar la nueva versión sin esperar
- * - En activate → clients.claim() y se fuerza reload de las ventanas controladas
+ * - En activate → clients.claim(); solo se recarga la ventana si venía de una copia vieja (v1.x),
+ *   para no borrar lo que alguien esté cargando
  */
 
-const VERSION = "v1.4.6";
+const VERSION = "v2.3.2";   // subir en cada publicación: es lo que actualiza las copias instaladas
 const STATIC_CACHE = `df-static-${VERSION}`;
 const FONTS_CACHE  = `df-fonts-${VERSION}`;
 
@@ -61,6 +62,7 @@ self.addEventListener("activate", (event) => {
   event.waitUntil((async () => {
     // Borrar caches viejos
     const keys = await caches.keys();
+    const veniaDeV1 = keys.some(k => k.startsWith("df-static-v1."));
     await Promise.all(
       keys
         .filter(k => k !== STATIC_CACHE && k !== FONTS_CACHE)
@@ -75,8 +77,8 @@ self.addEventListener("activate", (event) => {
     // Tomar control inmediato
     await self.clients.claim();
 
-    // Forzar recarga de todas las ventanas controladas (auto-update visible)
-    try {
+    // Copias instaladas v1.x: recargar para que dejen de usar la página vieja
+    if (veniaDeV1) try {
       const clients = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
       for (const client of clients) {
         client.navigate(client.url).catch(() => {});
@@ -125,11 +127,12 @@ async function networkFirstHTML(event) {
   try {
     // Usar navigationPreload si el navegador lo aporta
     const preload = await event.preloadResponse;
-    if (preload) return preload;
-
-    const netRes = await fetch(event.request, { cache: "no-store" });
-    const cache = await caches.open(STATIC_CACHE);
-    cache.put(event.request, netRes.clone());
+    const netRes = preload || await fetch(event.request.url, { cache: "no-store" });
+    // Guardar siempre la última página buena: es la que se abre sin conexión
+    if (netRes.ok) {
+      const copia = netRes.clone();
+      event.waitUntil(caches.open(STATIC_CACHE).then(c => c.put(INDEX_HTML, copia)));
+    }
     return netRes;
   } catch {
     // Fallback a index.html del cache
